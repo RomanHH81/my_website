@@ -1,0 +1,23 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(curl -sI \"https://freizeit-app-sigma.vercel.app/en\")",
+      "Bash(curl -sI \"https://pv-rechner-h6s3.vercel.app/dashboard\")",
+      "Bash(python3 -c ' *)",
+      "Bash(python3 -c \"import cairosvg\")",
+      "Bash(rm -f primaflowlogo.svg.png)",
+      "Bash(qlmanage -t -s 800 -o /tmp \"/Users/romanharter/Desktop/Nebengewerbe/meine_website_v_1_0/Logo/primaflowlogo.svg\")",
+      "Bash(ls -la /tmp/*.png)",
+      "Bash(rm -f test_nobg.svg.png)",
+      "Bash(qlmanage -t -s 800 -o /tmp /tmp/test_nobg.svg)",
+      "Bash(cd /tmp && rm -f test_nobg.svg.png && qlmanage -t -s 800 -o /tmp /tmp/test_nobg.svg 2>&1 | tail -3)",
+      "Bash(rm -f test_dark.html.png)",
+      "Bash(qlmanage -t -s 800 -o /tmp /tmp/test_dark.html)",
+      "Bash(rm -f test_header.html.png)",
+      "Bash(qlmanage -t -s 800 -o /tmp /tmp/test_header.html)",
+      "Read(//Applications/Google Chrome.app/Contents/MacOS/**)",
+      "Read(//System/Volumes/Preboot/Cryptexes/App/System/Applications/Safari.app/**)",
+      "Bash(lsof -iTCP -sTCP:LISTEN -P -n)"
+    ]
+  }
+}
