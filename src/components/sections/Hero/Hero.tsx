@@ -1,3 +1,4 @@
+import { OpenAssistantButton } from "@/components/sections/ProjectAssistant/ProjectAssistant";
 import Container from "@/components/layout/Container/Container";
 import styles from "./Hero.module.scss";
 
@@ -5,7 +6,7 @@ const facts = [
   { title: "Websites mit Aufgabe", text: "Vom ersten Eindruck bis zur Anfrage" },
   { title: "Abläufe, die mitdenken", text: "Weniger kopieren, suchen und nachfassen" },
   { title: "Bewusst mit Daten", text: "Eigener Server, wo es sinnvoll ist" },
-  { title: "Roman. Direkt.", text: "Aus Escheburg bei Hamburg" },
+  { title: "Roman. Direkt.", text: "Eine Idee, ein direkter Ansprechpartner" },
 ];
 
 export default function Hero() {
@@ -14,28 +15,31 @@ export default function Hero() {
       <Container>
         <div className={styles.grid}>
           <div className={styles.text}>
-            <p className={styles.eyebrow}>Roman / Websites & Automatisierung / Norddeutschland</p>
             <h1 className={styles.headline} id="hero-heading">
-              Weniger Handarbeit.<br /><span className={styles.accent}>Mehr Freiraum.</span>
+              <span className={styles.line}><span>Weniger Handarbeit.</span></span>{" "}
+              <span className={`${styles.line} ${styles.accent}`}><span>Mehr Freiraum.</span></span>
             </h1>
             <p className={`lead ${styles.sub}`}>
-              Ich baue Websites und verbinde die Arbeit dahinter. Damit kleine
-              Betriebe weniger Zeit mit Zetteln, Listen und wiederkehrenden Aufgaben verbringen.
+              Ich bin Roman. Ich baue Websites und automatisiere die Arbeit dahinter,
+              damit in kleinen Betrieben weniger auf Zetteln und in Listen landet.
             </p>
             <div className={styles.cta}>
-              <a href="#portfolio" className="btn btn--primary">Meine Projekte entdecken ↗</a>
-              <a href="#assistant" className="btn">Projekt-Assistent starten</a>
+              <a href="#portfolio" className="btn btn--primary">Meine Projekte entdecken</a>
+              <OpenAssistantButton />
             </div>
           </div>
           <div className={styles.workbench}>
-            <div className={styles.benchHeader}><span>Aus meiner digitalen Werkstatt</span><span aria-hidden="true">↗</span></div>
-            <p className={styles.benchTitle}>Die Website ist<br />erst der Anfang.</p>
-            <ol className={styles.flow} aria-label="Beispiel für einen geplanten Anfrageablauf">
-              <li><span>01</span><strong>Eine Anfrage kommt rein.</strong><small>Über deine Website</small></li>
-              <li><span>02</span><strong>Alles findet seinen Platz.</strong><small>Geordnet statt im Postfach verteilt</small></li>
-              <li><span>03</span><strong>Du hast den Überblick.</strong><small>Und kümmerst dich um den nächsten Schritt</small></li>
+            <h2 className={styles.benchTitle}>Anfragen automatisch weiterverarbeiten.</h2>
+            <p className={styles.benchIntro}>Weniger abtippen und weiterleiten. So könnte dein Ablauf aussehen:</p>
+            <ol className={styles.flow} aria-label="Beispiel für einen geplanten automatischen Anfrageablauf">
+              <li><span>01</span><strong>Erfassen</strong><small>Die Anfrage kommt über deine Website.</small></li>
+              <li><span>02</span><strong>Ablegen</strong><small>Die Angaben landen direkt in deiner Übersicht.</small></li>
+              <li><span>03</span><strong>Benachrichtigen</strong><small>Du bekommst Bescheid und kannst loslegen.</small></li>
             </ol>
-            <a href="#automation" className={styles.benchLink}>So könnte das zusammenarbeiten <span aria-hidden="true">→</span></a>
+            <div className={styles.benchAction}>
+              <OpenAssistantButton topic="automation" label="Meinen Ablauf automatisieren" className={`btn btn--primary ${styles.benchCta}`} />
+              <p>In wenigen Fragen zur Projektidee.</p>
+            </div>
           </div>
         </div>
         <ul className={styles.factList} aria-label="Was mir wichtig ist">

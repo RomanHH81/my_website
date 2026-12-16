@@ -1,6 +1,5 @@
 .list {
   list-style: none;
-  border-top: var(--rule-hair) solid var(--color-ink);
 }
 
 .row {
@@ -11,7 +10,6 @@
   gap: var(--space-2xs) var(--space-md);
   min-height: 64px;
   padding-block: var(--space-sm);
-  border-bottom: var(--rule-hair) solid var(--color-rule);
   text-decoration: none;
 
   &:hover .value {

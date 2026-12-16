@@ -1,62 +1,15 @@
 .footer {
-  margin-top: var(--space-3xl);
-  padding-block: var(--space-3xl) var(--space-xl);
+  --color-ink: var(--color-band-ink);
+  --color-muted: var(--color-band-soft);
+  padding-block: 40px;
+  border: 0;
   background: var(--color-band);
   color: var(--color-band-ink);
 }
-
-.statement {
-  max-width: 16ch;
-  margin-bottom: var(--space-3xl);
-  font-family: var(--font-display);
-  font-size: var(--text-display-s);
-  font-weight: var(--display-weight);
-  letter-spacing: var(--tracking-display);
-  line-height: 1.02;
-  text-wrap: balance;
-}
-
-.bottom {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: space-between;
-  align-items: center;
-  gap: var(--space-md) var(--space-lg);
-  padding-top: var(--space-lg);
-  border-top: var(--rule-hair) solid oklch(100% 0 0 / 0.25);
-  font-size: var(--text-sm);
-}
-
-.copy {
-  color: var(--color-band-soft);
-}
-
-.brand strong {
-  font-weight: 700;
-}
-
-.links {
-  display: flex;
-  gap: var(--space-lg);
-}
-
-.link {
-  min-height: 44px;
-  padding: 0;
-  border: 0;
-  background: none;
-  color: var(--color-band-ink);
-  font: inherit;
-  font-weight: 600;
-  text-decoration: underline;
-  text-underline-offset: 0.16em;
-  cursor: pointer;
-
-  &:hover {
-    text-decoration-color: var(--color-band-soft);
-  }
-
-  &:active {
-    transform: translateY(1px);
-  }
-}
+.bottom { border: 0; padding: 0; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 16px 32px; }
+.logoLink { display: inline-flex; align-items: center; min-height: 44px; text-decoration: none; }
+.copy { color: var(--color-band-ink); font-size: 1rem; font-weight: 600; }
+.links { display: flex; flex-wrap: wrap; gap: 32px; }
+.link { min-height: 44px; padding: 0; border: 0; background: none; color: var(--color-band-ink); font: inherit; font-size: 1.125rem; font-weight: 700; text-decoration: none; text-underline-offset: .2em; cursor: pointer; }
+.link:hover { text-decoration: underline; text-decoration-color: var(--color-band-soft); }
+@media (max-width: 40rem) { .footer { padding-block: 32px; } .bottom { gap: 12px 24px; } .copy { flex-basis: 100%; order: 1; } }

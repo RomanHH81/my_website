@@ -1,31 +1,25 @@
-@use "../../../../styles/settings" as s;
-@use "../../../../styles/mixins" as m;
-
 .btn {
-  position: fixed;
-  bottom: calc(max(24px, env(safe-area-inset-bottom)) + 80px);
-  right: 2rem;
-  z-index: 90;
+  position: absolute;
+  bottom: var(--dock-gap);
+  right: max(32px, calc(env(safe-area-inset-right) + 8px));
+  display: grid;
+  place-items: center;
   width: 48px;
   height: 48px;
+  padding: 0;
+  border: 1px solid var(--color-rule);
   border-radius: 50%;
-  border: 1px solid s.$border;
-  background: s.$bg;
-  color: s.$accent;
+  background: var(--color-paper);
+  color: var(--color-accent);
   font-size: 1.5rem;
+  line-height: 1;
   cursor: pointer;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  transition: border-color 0.2s, transform 0.2s;
-
-  &:hover {
-    border-color: s.$accent;
-    transform: translateY(-2px);
-  }
-
-  @include m.respond-to(md) {
-    bottom: calc(max(16px, env(safe-area-inset-bottom)) + 72px);
-    right: 1rem;
-  }
+  opacity: 0;
+  visibility: hidden;
+  translate: 0 8px;
+  transition: opacity 600ms var(--ease-out), translate 600ms var(--ease-out), visibility 600ms;
 }
+.btn[data-visible="true"] { opacity: 1; visibility: visible; translate: none; }
+.btn:hover { background: var(--color-paper-2); }
+@media (max-width: 40rem) { .btn { right: max(21px, calc(env(safe-area-inset-right) + 5px)); } }
+@media (prefers-reduced-motion: reduce) { .btn { transition: none; translate: none; } }

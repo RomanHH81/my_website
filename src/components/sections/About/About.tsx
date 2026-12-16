@@ -88,7 +88,7 @@ export default function About() {
       <div className={styles.layout}>
         <div className={styles.text}>
           <p className={styles.p}>
-            Ich bin Roman und wohne im östlichen Randgebiet von Hamburg.
+            Ich bin Roman aus Norddeutschland.
             Ich habe über 20 Jahre in ganz unterschiedlichen Branchen
             gearbeitet und bringe praktische IT-Erfahrung mit. Mein
             Frontend-Wissen habe ich mir selbst beigebracht.
@@ -106,28 +106,19 @@ export default function About() {
             ist eine Entscheidung, die ich transparent machen möchte.
           </p>
           <p className={styles.p}>
-            Was ich dir anbiete, betreibe ich zuerst selbst: eigene Server mit
-            Proxmox, Nextcloud und n8n sowie ein Smart Home mit Home Assistant.
-            Wenn ich etwas wirklich
-            verstehen will, baue ich es selbst. Die Montage meiner
-            Photovoltaikanlage zum Beispiel übernehme ich selbst.
-          </p>
-          <p className={styles.p}>
-            Auch Grafiken und Videoschnitt gehören zu meinen Projekten.
-            Ich gestalte einfache Grafiken und schneide kurze Videos,
-            etwa um eine Anwendung zu zeigen oder einen Ablauf zu erklären.
-          </p>
-          <p className={styles.available}>
-            <span className={styles.dot} aria-hidden="true" />
-            Meine Projekte entwickeln sich weiter
+            Was ich dir anbiete, betreibe ich zuerst selbst. Ein eigener Server
+            muss dabei kein Schrank voller Technik sein: Bei mir ist es ein
+            Mini-PC mit Proxmox. Dazu kommen Nextcloud, n8n und ein Smart Home
+            mit Home Assistant. Wenn ich etwas wirklich verstehen will,
+            baue ich es selbst.
           </p>
         </div>
 
         <div className={styles.side}>
           <div className={styles.identity}>
             <span className={styles.monogram} aria-hidden="true">R.</span>
-            <p>Roman<br /><span>Escheburg bei Hamburg</span></p>
-            <p className={styles.note}>Eigene Server. Ein vernetztes Zuhause. Und meistens schon die nächste Idee.</p>
+            <p>Roman<br /><span>Aus Norddeutschland</span></p>
+            <p className={styles.note}>Ein Mini-PC als Server. Ein vernetztes Zuhause. Und meistens schon die nächste Idee.</p>
           </div>
           <h3 className={styles.sideTitle}>Worauf du dich verlassen kannst</h3>
           <ul className={styles.values}>
@@ -144,7 +135,7 @@ export default function About() {
           </p>
           <ul className={styles.groups}>
             {stackGroups.map(({ title, sub, icon, items }) => (
-              <li key={title} className={styles.group}>
+              <li key={title} className={styles.group} data-glow>
                 <span className={styles.icon}>
                   <Icon name={icon} />
                 </span>
@@ -155,7 +146,6 @@ export default function About() {
                     <li key={item}>{item}</li>
                   ))}
                 </ul>
-                <p className={styles.count}>{items.length} Werkzeuge</p>
               </li>
             ))}
           </ul>

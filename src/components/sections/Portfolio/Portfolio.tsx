@@ -1,3 +1,4 @@
+import { isProjectOnline } from "@/lib/projectAvailability";
 import Section from "@/components/layout/Section/Section";
 import styles from "./Portfolio.module.scss";
 import PortfolioGrid from "./PortfolioGrid";
@@ -76,17 +77,20 @@ const allProjects: Project[] = [
   },
 ];
 
-export default function Portfolio() {
-  // Project visibility is editorial; a transient demo outage must not remove a case.
-  const visibleProjects = allProjects;
+export default async function Portfolio() {
+  const checked = await Promise.all(allProjects.map(async (project) => {
+    if (project.isPlaceholder || !await isProjectOnline(project.url)) return null;
+    return project;
+  }));
+  const visibleProjects = checked.filter((project): project is Project => project !== null);
 
   return (
     <Section
       id="portfolio"
-      title="Drei Projekte. Drei konkrete Aufgaben."
+      title="Selbst gebaut. Klick dich durch."
       className={styles.portfolio}
     >
-      <PortfolioGrid projects={visibleProjects} />
+      {visibleProjects.length > 0 ? <PortfolioGrid projects={visibleProjects} /> : <p>Zurzeit sind keine Live-Demos erreichbar. Schau gern später noch einmal vorbei.</p>}
     </Section>
   );
 }

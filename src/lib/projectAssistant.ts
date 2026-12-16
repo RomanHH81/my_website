@@ -11,6 +11,10 @@ export const templates: ProjectTemplate[] = [
     { id: "current", label: "Wo stehst du gerade?", options: ["Noch keine Website", "Meine Website ist veraltet", "Design passt, Funktionen fehlen"] },
     { id: "goal", label: "Was soll die Website vor allem leisten?", options: ["Betrieb und Leistungen vorstellen", "Mehr passende Anfragen", "Inhalte selbst pflegen", "Kunden einen eigenen Bereich geben"] }, timing],
     recommendation: "Sinnvoll wäre ein klarer Auftritt mit einer passenden Kontaktstrecke. Falls du Inhalte selbst ändern möchtest, kann ein CMS dazukommen.", project: { title: "Südhang Solar ansehen", href: "https://suedhang.primaflow.de/showcase" } },
+  { id: "automation", title: "Abläufe automatisieren", description: "Wiederkehrende Aufgaben abgeben.", interest: "automation", questions: [
+    { id: "chore", label: "Welche Aufgabe kostet dich am meisten Zeit?", options: ["Angaben abtippen", "E-Mails und Rückmeldungen", "Termine und Erinnerungen", "Mehreres davon"] },
+    { id: "tools", label: "Womit arbeitest du heute?", options: ["E-Mail und Tabellen", "Branchensoftware", "Mehrere einzelne Programme", "Viel auf Papier"] }, timing],
+    recommendation: "Am besten beginnt man mit einem Ablauf, der oft vorkommt und klaren Regeln folgt. Läuft der zuverlässig, kommt der nächste dazu.", project: { title: "Automationskonzepte ansehen", href: "#automation" } },
   { id: "inquiries", title: "Anfragen organisieren", description: "Vom Eingang bis zum nächsten Schritt.", interest: "automation", questions: [
     { id: "source", label: "Wo kommen die Anfragen an?", options: ["E-Mail", "Website-Formular", "Telefon und verschiedene Kanäle"] },
     { id: "pain", label: "Was kostet dabei am meisten Zeit?", options: ["Angaben in Listen übertragen", "Anfragen zuordnen", "Rückmeldungen und Nachfassen", "Überblick über den Status behalten"] }, timing],
@@ -53,8 +57,8 @@ export const templates: ProjectTemplate[] = [
 
 export type KnowledgeEntry = { id: string; category: string; question: string; keywords: string[]; answer: string; href?: string };
 export const knowledge: KnowledgeEntry[] = [
-  { id: "who", category: "Roman", question: "Wer steckt hinter Primaflow?", keywords: ["roman", "wer bist du", "wer steckt", "erfahrung", "person"], answer: "Hinter Primaflow steht Roman aus dem östlichen Randgebiet von Hamburg. Er bringt Erfahrung aus unterschiedlichen Branchen und praktische IT-Erfahrung mit. Die Website zeigt eigene Projekte und Demos.", href: "#about" },
-  { id: "region", category: "Roman", question: "Wo arbeitet Roman?", keywords: ["hamburg", "escheburg", "standort", "region", "wohnst", "wo arbeitet"], answer: "Roman wohnt im östlichen Randgebiet von Hamburg. Ob und wie ein gemeinsames Projekt umgesetzt werden kann, klärst du direkt mit ihm.", href: "#contact" },
+  { id: "who", category: "Roman", question: "Wer steckt hinter Primaflow?", keywords: ["roman", "wer bist du", "wer steckt", "erfahrung", "person"], answer: "Hinter Primaflow steht Roman aus Norddeutschland. Er bringt Erfahrung aus unterschiedlichen Branchen und praktische IT-Erfahrung mit. Die Website zeigt eigene Projekte und Demos.", href: "#about" },
+  { id: "region", category: "Roman", question: "Wo arbeitet Roman?", keywords: ["norddeutschland", "norddeutscher raum", "standort", "region", "wohnst", "wo arbeitet"], answer: "Roman kommt aus dem norddeutschen Raum. Ob und wie ein gemeinsames Projekt umgesetzt werden kann, klärst du direkt mit ihm.", href: "#contact" },
   { id: "services", category: "Einstieg", question: "Was kann Primaflow für mich machen?", keywords: ["leistungen", "was kannst", "was macht", "angebot", "möglichkeiten"], answer: "Die Schwerpunkte sind Websites, Automatisierung, eigene Infrastruktur und Beratung. Du kannst im Assistenten eine Projektvorlage auswählen und daraus eine Anfrage vorbereiten.", href: "#services" },
   { id: "price", category: "Zusammenarbeit", question: "Was kostet ein Projekt?", keywords: ["preis", "preise", "kosten", "budget", "teuer", "stundensatz", "kostet"], answer: "Es sind keine verbindlichen Preise hinterlegt. Aufwand und Preis hängen von Funktionen, vorhandenen Systemen, Inhalten und Betreuung ab. Roman muss den Umfang persönlich einschätzen; dieser Assistent erstellt kein Angebot.", href: "#contact" },
   { id: "duration", category: "Zusammenarbeit", question: "Wie lange dauert die Umsetzung?", keywords: ["dauer", "wie lange", "frist", "lieferzeit", "fertig", "zeitplan"], answer: "Es gibt keine pauschale Lieferzeit. Umfang, benötigte Inhalte und Schnittstellen bestimmen den Zeitplan. Dein Wunschtermin kann als unverbindliche Angabe in die Anfrage aufgenommen werden." },
@@ -103,11 +107,72 @@ export function findAnswers(input: string): KnowledgeEntry[] {
   }).filter((item) => item.score >= 2).sort((a, b) => b.score - a.score);
   return scored.slice(0, 3).map((item) => item.entry);
 }
-export type Brief = { interest: Interest; message: string };
+export type Summary = { title: string; goal: string; points: { label: string; value: string }[]; open: string[]; note: string };
+export type Brief = { interest: Interest; message: string; summary: Summary };
 export const BRIEF_EVENT = "primaflow:project-brief";
-export function createBrief(template: ProjectTemplate, answers: Record<string, string>, note: string): Brief {
+
+const goals: Record<string, string> = {
+  website: "Du möchtest deine Website neu aufstellen.",
+  automation: "Du möchtest wiederkehrende Abläufe automatisieren.",
+  inquiries: "Du möchtest Anfragen besser organisieren.",
+  documents: "Du möchtest Angaben aus Dokumenten weiterverwenden.",
+  rental: "Du möchtest Verleih oder Buchungen digital abwickeln.",
+  trades: "Du möchtest dein Handwerksbüro entlasten.",
+  calculator: "Du möchtest einen Rechner auf deiner Website.",
+  hosting: "Du möchtest Anwendungen auf eigener Infrastruktur betreiben.",
+  connections: "Du möchtest Programme miteinander verbinden.",
+  "local-ai": "Du möchtest klären, ob und wo KI helfen kann.",
+  orientation: "Du suchst einen sinnvollen Einstieg.",
+};
+// Short headings instead of the full questions, keyed by question id.
+const labels: Record<string, string> = {
+  timing: "Start", current: "Ausgangslage", goal: "Ziel", source: "Eingang", pain: "Engpass", kind: "Dokumente",
+  format: "Format", destination: "Ergebnis", item: "Angebot", confirmation: "Bestätigung", payment: "Online-Zahlung",
+  tools: "Heute genutzt", type: "Berechnung", data: "Grundlagen", existing: "Server", service: "Dienste",
+  operations: "Betreuung", direction: "Verbindung", api: "Schnittstelle", task: "Aufgabe", chore: "Zeitfresser", privacy: "Datenvorgabe", area: "Baustelle",
+};
+
+/** Looks up a topic. Two topics joined with "+" are asked one after the other, with one start date. */
+export function findTemplate(id: string | null): ProjectTemplate | undefined {
+  const [first, second] = (id ?? "").split("+").map((part) => templates.find((item) => item.id === part));
+  if (!first || !second) return first;
+  const own = (template: ProjectTemplate) => template.questions.filter((q) => q.id !== timing.id);
   return {
-    interest: template.interest,
-    message: ["Projektanfrage: " + template.title, "", ...template.questions.map((q) => `${q.label}\n${answers[q.id] ?? "Noch offen"}`), ...(note.trim() ? ["", "Meine Ergänzung:", note.trim().slice(0, 1500)] : []), "", "Vorbereitet mit dem regelbasierten Projekt-Assistenten. Umfang und Machbarkeit sind noch abzustimmen."].join("\n"),
+    ...first,
+    id: `${first.id}+${second.id}`,
+    title: `${first.title} + ${second.title}`,
+    interest: "other",
+    questions: [...own(first), ...own(second).map((q) => ({ ...q, id: `${second.id}.${q.id}` })), timing],
+    recommendation: `${first.recommendation} Das zweite Thema lässt sich danach angehen.`,
   };
+}
+
+export function summarize(template: ProjectTemplate | undefined, answers: Record<string, string>, note: string): Summary {
+  const questions = template?.questions ?? [];
+  const heading = (q: Question) => labels[q.id.split(".").pop() ?? q.id] ?? q.label;
+  const known = (id: string) => Boolean(answers[id]) && answers[id] !== "Noch offen";
+  return {
+    title: template?.title ?? "Projektidee",
+    goal: template ? template.id.split("+").map((id) => goals[id]).join(" ") : "Du hast ein eigenes Vorhaben beschrieben.",
+    points: questions.filter((q) => known(q.id)).map((q) => ({ label: heading(q), value: answers[q.id] })),
+    open: questions.filter((q) => !known(q.id)).map(heading),
+    note: note.trim().slice(0, 1500),
+  };
+}
+
+export function summaryText(summary: Summary): string {
+  return [
+    "Projektanfrage: " + summary.title,
+    summary.goal,
+    ...(summary.points.length ? ["", ...summary.points.map((point) => `- ${point.label}: ${point.value}`)] : []),
+    ...(summary.open.length ? ["", "Noch offen: " + summary.open.join(", ")] : []),
+    ...(summary.note ? ["", "In eigenen Worten:", summary.note] : []),
+    "",
+    "Vorbereitet mit dem regelbasierten Projekt-Assistenten. Umfang und Machbarkeit sind noch abzustimmen.",
+  ].join("\n");
+}
+
+export function createBrief(template: ProjectTemplate, answers: Record<string, string>, note: string): Brief {
+  const summary = summarize(template, answers, note);
+  return { interest: template.interest, summary, message: summaryText(summary) };
 }

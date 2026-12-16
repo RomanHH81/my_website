@@ -1,0 +1,10 @@
+.dock {
+  --dock-gap: 16px;
+  --dock-arrow-space: 0px;
+  position: sticky;
+  bottom: 0;
+  z-index: 309;
+  height: 0;
+  margin-top: var(--space-lg);
+}
+.dock[data-at-footer="true"] { --dock-arrow-space: calc(48px + var(--dock-gap)); }

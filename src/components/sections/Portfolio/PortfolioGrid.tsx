@@ -1,16 +1,26 @@
 "use client";
 
 import styles from "./Portfolio.module.scss";
-import MietfuchsPreview from "@/components/ui/MietfuchsPreview/MietfuchsPreview";
-import ThemedProjectPreview from "@/components/ui/ThemedProjectPreview/ThemedProjectPreview";
-import strandgutDark from "../../../../public/portfolio/strandgut-dark.jpg";
-import strandgutLight from "../../../../public/portfolio/strandgut-light.jpg";
 import PVPreview from "@/components/ui/PVPreview/PVPreview";
 import FreizeitPreview from "@/components/ui/FreizeitPreview/FreizeitPreview";
 import ImmobilienPreview from "@/components/ui/ImmobilienPreview/ImmobilienPreview";
-import suedhangDark from "../../../../public/portfolio/suedhang-dark.jpg";
-import suedhangLight from "../../../../public/portfolio/suedhang-light.jpg";
-import HandwerkPreview from "@/components/ui/HandwerkPreview/HandwerkPreview";
+import StackedPreview from "@/components/ui/StackedPreview/StackedPreview";
+import handwerkSiteLight from "../../../../public/portfolio/handwerk-kunde-light.jpg";
+import handwerkSiteDark from "../../../../public/portfolio/handwerk-kunde-dark.jpg";
+import handwerkOfficeLight from "../../../../public/portfolio/handwerk-board-light.jpg";
+import handwerkOfficeDark from "../../../../public/portfolio/handwerk-board-dark.jpg";
+import mietfuchsSiteLight from "../../../../public/portfolio/mietfuchs-website-light.jpg";
+import mietfuchsSiteDark from "../../../../public/portfolio/mietfuchs-website-dark.jpg";
+import mietfuchsOfficeLight from "../../../../public/portfolio/mietfuchs-verwaltung-light.jpg";
+import mietfuchsOfficeDark from "../../../../public/portfolio/mietfuchs-verwaltung-dark.jpg";
+import strandgutSiteLight from "../../../../public/portfolio/strandgut-website-light.jpg";
+import strandgutSiteDark from "../../../../public/portfolio/strandgut-website-dark.jpg";
+import strandgutOfficeLight from "../../../../public/portfolio/strandgut-verwaltung-light.jpg";
+import strandgutOfficeDark from "../../../../public/portfolio/strandgut-verwaltung-dark.jpg";
+import suedhangSiteLight from "../../../../public/portfolio/suedhang-website-light.jpg";
+import suedhangSiteDark from "../../../../public/portfolio/suedhang-website-dark.jpg";
+import suedhangOfficeLight from "../../../../public/portfolio/suedhang-verwaltung-light.jpg";
+import suedhangOfficeDark from "../../../../public/portfolio/suedhang-verwaltung-dark.jpg";
 
 type Project = {
   id: string;
@@ -26,10 +36,10 @@ const componentMap: Record<string, React.ReactNode> = {
   "01": <PVPreview />,
   "02": <FreizeitPreview />,
   "03": <ImmobilienPreview />,
-  "04": <HandwerkPreview />,
-  "05": <MietfuchsPreview />,
-  "06": <ThemedProjectPreview title="Strandgut" domain="strandgut.primaflow.de" light={strandgutLight} dark={strandgutDark} />,
-  "07": <ThemedProjectPreview title="Südhang Solar" domain="suedhang.primaflow.de/showcase" light={suedhangLight} dark={suedhangDark} />,
+  "04": <StackedPreview title="Handwerker-Website" officeLabel="Anfragen als Karten" site={{ light: handwerkSiteLight, dark: handwerkSiteDark }} office={{ light: handwerkOfficeLight, dark: handwerkOfficeDark }} sizes="(max-width: 960px) 90vw, 760px" />,
+  "05": <StackedPreview title="MietFuchs" officeLabel="Mietartikel" site={{ light: mietfuchsSiteLight, dark: mietfuchsSiteDark }} office={{ light: mietfuchsOfficeLight, dark: mietfuchsOfficeDark }} sizes="(max-width: 960px) 90vw, 560px" />,
+  "06": <StackedPreview title="Strandgut" officeLabel="Auslastung der Unterkünfte" site={{ light: strandgutSiteLight, dark: strandgutSiteDark }} office={{ light: strandgutOfficeLight, dark: strandgutOfficeDark }} sizes="(max-width: 960px) 90vw, 560px" />,
+  "07": <StackedPreview title="Südhang Solar" officeLabel="Projektboard" site={{ light: suedhangSiteLight, dark: suedhangSiteDark }} office={{ light: suedhangOfficeLight, dark: suedhangOfficeDark }} sizes="(max-width: 960px) 90vw, 560px" />,
 };
 
 const leadRows = [
@@ -121,22 +131,10 @@ export default function PortfolioGrid({ projects }: { projects: Project[] }) {
   return (
     <div className={styles.wrap}>
       {lead && (
-        <article className={styles.lead}>
+        <article className={styles.lead} data-glow>
           <div className={styles.leadText}>
-            <div className={styles.metaRow}>
-              <p className={styles.kicker}>01 / Handwerk, vom Erstkontakt bis zum Auftrag</p>
-              <span className={styles.live}>handwerk.primaflow.de, Live-Demo</span>
-            </div>
             <h3 className={styles.leadTitle}>{lead.title}</h3>
             <p className={styles.desc}>{lead.desc}</p>
-            <dl className={styles.rows}>
-              {leadRows.map(({ label, text }) => (
-                <div key={label} className={styles.row}>
-                  <dt>{label}</dt>
-                  <dd>{text}</dd>
-                </div>
-              ))}
-            </dl>
             <ul className={styles.tech} aria-label="Technik">
               {leadTech.map((t) => (
                 <li key={t}>{t}</li>
@@ -155,6 +153,9 @@ export default function PortfolioGrid({ projects }: { projects: Project[] }) {
           {lead.id === "04" && (
             <details className={styles.featureDetails}>
               <summary>Was in der Handwerker-Demo steckt</summary>
+              <dl className={styles.rows}>
+                {leadRows.map(({ label, text }) => <div key={label} className={styles.row}><dt>{label}</dt><dd>{text}</dd></div>)}
+              </dl>
               <div className={styles.features}>
               {leadFeatures.map(({ title, items }) => (
                 <div key={title} className={styles.featureGroup}>
@@ -173,30 +174,28 @@ export default function PortfolioGrid({ projects }: { projects: Project[] }) {
       )}
 
       <div className={styles.selected}>
-        {selected.map(({ id, title, desc, url, stand }, index) => (
-          <article key={id} className={styles.case}>
-            <div className={styles.thumb} aria-hidden="true">{componentMap[id]}</div>
+        {selected.map(({ id, title, desc, url, stand, tech }) => (
+          <article key={id} className={styles.case} data-glow>
+            <div className={`${styles.thumb} ${styles.stacked}`}>{componentMap[id]}</div>
             <div className={styles.caseBody}>
-              <p className={styles.kicker}>{`0${index + 2}`} / {id === "05" ? "Verleih organisieren" : "Beratung vorbereiten"}</p>
               <h3>{title}</h3>
               <p className={styles.desc}>{desc}</p>
-              <dl className={styles.rows}>
-                <div className={styles.row}><dt>Ausgangslage</dt><dd>{id === "05" ? "Mietanfragen und belegte Zeiträume müssen zusammenpassen." : "Interessenten möchten ihre PV-Idee einschätzen, bevor sie eine Anfrage stellen."}</dd></div>
-                <div className={styles.row}><dt>Ablauf</dt><dd>{id === "05" ? "Verfügbarkeit ansehen, Mietanfrage stellen, im CMS bestätigen. Der Zeitraum wird anschließend belegt." : "Anlage konfigurieren, Ertragsdaten berechnen und den PDF-Bericht als Grundlage für eine Anfrage nutzen."}</dd></div>
-                <div className={styles.row}><dt>Nutzen</dt><dd>{id === "05" ? "Anfragen und Belegung an einem Ort bearbeiten." : "Eine Anfrage beginnt mit konkreten Angaben zur geplanten Anlage."}</dd></div>
-              </dl>
-              <p className={styles.stand}>{stand}</p>
+              <p className={styles.stand}><strong>Stand:</strong> {stand}</p>
+              {tech && (
+                <ul className={styles.tech} aria-label="Technik">
+                  {tech.map((t) => <li key={t}>{t}</li>)}
+                </ul>
+              )}
               <a href={url} className={styles.open} target="_blank" rel="noopener noreferrer" aria-label={`${title}: Live-Demo öffnen`}>Live-Demo öffnen</a>
             </div>
           </article>
         ))}
       </div>
-      <details className={styles.moreProjects}>
-        <summary>Weitere Projekte aus meiner Werkstatt ({rest.length})</summary>
+      <div className={styles.moreProjects}>
         <ul className={styles.grid}>
         {rest.map(({ id, title, desc, url, stand, tech }) => (
-          <li key={id} className={styles.card}>
-            <div className={styles.thumb} aria-hidden="true">
+          <li key={id} className={styles.card} data-glow>
+            <div className={id === "06" ? `${styles.thumb} ${styles.stacked}` : styles.thumb}>
               {componentMap[id]}
             </div>
             <div className={styles.cardBody}>
@@ -238,7 +237,7 @@ export default function PortfolioGrid({ projects }: { projects: Project[] }) {
           </li>
         )}
         </ul>
-      </details>
+      </div>
     </div>
   );
 }

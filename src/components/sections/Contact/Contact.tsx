@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState, type FormEvent } from "react";
-import { BRIEF_EVENT, type Brief } from "@/lib/projectAssistant";
+import { BRIEF_EVENT, summaryText, type Brief, type Summary } from "@/lib/projectAssistant";
 import Section from "@/components/layout/Section/Section";
 import { Text, Flex, Grid, Box, TextField, TextArea, Select } from "@radix-ui/themes";
 import ContactChannels from "@/components/ui/ContactChannels/ContactChannels";
@@ -36,14 +36,15 @@ export default function Contact() {
   >({ kind: "idle" });
   const sectionRef = useRef<HTMLDivElement>(null);
 
-  const [briefNotice, setBriefNotice] = useState(false);
+  const [summary, setSummary] = useState<Summary | null>(null);
+  const summaryBlock = summary ? summaryText(summary) : "";
   useEffect(() => {
     const receive = (event: Event) => {
       const brief = (event as CustomEvent<Brief>).detail;
-      if (!brief || typeof brief.message !== "string" || !["web", "automation", "infra", "design", "other"].includes(brief.interest)) return;
-      setForm((prev) => ({ ...prev, interest: brief.interest, message: [prev.message.trim(), brief.message].filter(Boolean).join("\n\n") }));
+      if (!brief?.summary || !["web", "automation", "infra", "design", "other"].includes(brief.interest)) return;
+      setForm((prev) => ({ ...prev, interest: brief.interest }));
+      setSummary(brief.summary);
       setStatus({ kind: "idle" });
-      setBriefNotice(true);
     };
     window.addEventListener(BRIEF_EVENT, receive);
     return () => window.removeEventListener(BRIEF_EVENT, receive);
@@ -74,12 +75,18 @@ export default function Contact() {
     e.preventDefault();
     if (status.kind === "submitting") return; // Doppel-Submit verhindern
 
+    const message = [form.message.trim(), summaryBlock].filter(Boolean).join("\n\n");
+    if (message.length > 6000) {
+      setStatus({ kind: "error", message: "Deine Nachricht und die Chat-Zusammenfassung sind zusammen zu lang. Kürze bitte die Nachricht oder entferne die Zusammenfassung." });
+      return;
+    }
+
     setStatus({ kind: "submitting" });
     try {
       const res = await fetch("/api/contact", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(form),
+        body: JSON.stringify({ ...form, message }),
       });
       if (!res.ok) {
         const detail = await res.json().catch(() => null);
@@ -87,6 +94,7 @@ export default function Contact() {
       }
       setStatus({ kind: "ok" });
       setForm(initialState);
+      setSummary(null);
     } catch (err) {
       setStatus({
         kind: "error",
@@ -127,8 +135,20 @@ export default function Contact() {
               </p>
             </div>
           ) : (
-            <form className={`${styles.form} reveal`} onSubmit={handleSubmit} noValidate>
-              {briefNotice && <p role="status">Deine Projektzusammenfassung wurde ergänzt. Bitte prüfe sie vor dem Absenden.</p>}
+            <form id="contact-form" className={`${styles.form} reveal`} onSubmit={handleSubmit} noValidate>
+              {summary && (
+                <div className={styles.brief} role="status">
+                  <div className={styles.briefHead}>
+                    <span>✦ Aus deinem Chat</span>
+                    <button type="button" onClick={() => setSummary(null)} disabled={submitting}>Entfernen</button>
+                  </div>
+                  <strong>{summary.title}</strong>
+                  <p>{summary.goal}</p>
+                  {summary.points.length > 0 && <dl>{summary.points.map((point) => <div key={point.label}><dt>{point.label}</dt><dd>{point.value}</dd></div>)}</dl>}
+                  {summary.open.length > 0 && <p className={styles.briefOpen}>Noch offen: {summary.open.join(", ")}</p>}
+                  {summary.note && <blockquote>{summary.note}</blockquote>}
+                </div>
+              )}
               {/* Honeypot: fuer Menschen unsichtbar (off-screen, nicht display:none,
                   damit simple Bot-Checks es trotzdem ausfuellen), fuer Screenreader
                   per aria-hidden ausgeblendet. */}
@@ -193,14 +213,14 @@ export default function Contact() {
               </Flex>
 
               <Flex direction="column" gap="1" mb="6">
-                <Text size="2" weight="bold" className={styles.label}>Nachricht</Text>
+                <Text size="2" weight="bold" className={styles.label}>{summary ? "Möchtest du noch etwas ergänzen? (optional)" : "Nachricht"}</Text>
                 <TextArea
                   id="contact-message"
                   aria-label="Nachricht"
-                  maxLength={6000}
-                  placeholder="Kurze Beschreibung deines Projekts oder deiner Anfrage …"
+                  maxLength={Math.max(0, 6000 - (summaryBlock ? summaryBlock.length + 2 : 0))}
+                  placeholder={summary ? "Zum Beispiel, wann ich dich am besten erreiche …" : "Kurze Beschreibung deines Projekts oder deiner Anfrage …"}
                   size="3"
-                  required
+                  required={!summary}
                   value={form.message}
                   onChange={(e) => update("message", e.target.value)}
                   disabled={submitting}
@@ -210,14 +230,13 @@ export default function Contact() {
               {status.kind === "error" && (
                 <Box mb="4" className={styles.errorBox} role="alert">
                   <Text size="2" color="red">
-                    Konnte nicht senden: {status.message}. Bitte direkt an{" "}
-                    <a href="mailto:info@primaflow.de">info@primaflow.de</a> schreiben.
+                    {status.message} <a href="mailto:info@primaflow.de">E-Mail öffnen</a>
                   </Text>
                 </Box>
               )}
 
               <p className={styles.successHint}>Erst mit „Nachricht senden“ werden deine Angaben an den Website-Server und die eingerichtete Anfrageverarbeitung übermittelt. <a href="/datenschutz">Datenschutz</a></p>
-              <Flex justify="end">
+              <Flex justify="end" mt="5">
                 <button type="submit" className="btn btn--primary" disabled={submitting}>
                   {submitting ? "Wird gesendet …" : "Nachricht senden"}
                 </button>

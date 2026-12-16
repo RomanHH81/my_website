@@ -38,18 +38,30 @@ Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/bui
 
 ## Lokaler Projekt-Assistent
 
-Der Abschnitt `#assistant` bietet zehn geführte Projektvorlagen und eine lokale
+Der schwebende Projekt-Assistent bietet elf geführte Projektvorlagen und eine lokale
 Suche in 32 hinterlegten Antworten. Kein LLM, keine zusätzliche npm-Abhängigkeit,
 keine Chat-Telemetrie. Daten und Suchlogik liegen in
 `src/lib/projectAssistant.ts`, die Oberfläche in
 `src/components/sections/ProjectAssistant/`.
 
-Die Gesprächsauswahl bleibt im React-Arbeitsspeicher. „Ins Kontaktformular
-übernehmen“ ergänzt die bestehende Nachricht, ohne sie zu versenden. Erst der
+Die Gesprächsauswahl bleibt im React-Arbeitsspeicher. Eine Zusammenfassung lässt
+sich als eigener, entfernbarer Block ins Kontaktformular übernehmen. Erst der
 Formular-Submit erreicht `/api/contact`. Ohne aktivierte n8n-Konfiguration antwortet
 der Server mit 503 statt eine Zustellung vorzutäuschen. Die Anbindung und der
 inaktive n8n-Importentwurf sind in `n8n/README.md` beschrieben.
 
-`npm test` prüft Wissenssuche, Projektzusammenfassungen, Validierung und die
+`pnpm test` prüft Wissenssuche, Projektzusammenfassungen, Validierung und die
 n8n-Übergabe mit einem lokalen Fetch-Stub. Erfordert Node.js 22.18+ wegen nativer
 TypeScript-Unterstützung; keine produktiven Dienste werden angesprochen.
+
+
+## Automatische Demo-Sichtbarkeit
+
+Das Portfolio zeigt nur Projekte mit einer gültigen HTTP(S)-URL und erfolgreicher
+Erreichbarkeitsprüfung. Fehlende Links, Netzwerkfehler und HTTP-Fehler blenden die
+Karte aus. Bei abgewiesenen HEAD-Anfragen (405/501) wird GET versucht.
+Die Startseite wird bei Besuchen nach einem Revalidierungsintervall von 60 Sekunden
+neu erzeugt (ISR). Der erste Aufruf nach Ablauf kann noch den bisherigen Stand
+sehen, während die Aktualisierung im Hintergrund läuft. Eine bereits geöffnete
+Seite ändert sich erst beim Neuladen. Wieder erreichbare Demos erscheinen erneut,
+ohne Codeänderung oder neuen Deploy.

@@ -1,5 +1,7 @@
 "use client";
 
+import Link from "next/link";
+import { Logo } from "@/components/ui/Logo/Logo";
 import Container from "../Container/Container";
 import styles from "./Footer.module.scss";
 
@@ -9,14 +11,12 @@ interface FooterProps {
 
 export default function Footer({ onOpenLegal }: FooterProps) {
   return (
-    <footer className={styles.footer}>
+    <footer id="site-footer" className={styles.footer}>
       <Container>
-        <p className={`display-s ${styles.statement}`}>
-          Komplexe Systeme, einfach gelöst.
-        </p>
         <div className={styles.bottom}>
+          <Link href="/" className={styles.logoLink} aria-label="Primaflow – zur Startseite"><Logo /></Link>
           <p className={styles.copy}>
-            © 2026 <span className={styles.brand}><strong>Prima</strong>flow</span>, Freelancer in Norddeutschland
+            © {new Date().getFullYear()} Primaflow · Norddeutschland
           </p>
           <div className={styles.links}>
             <button

@@ -18,7 +18,7 @@
   --font-display: "Epilogue", ui-sans-serif, system-ui, sans-serif; --font-body: "Epilogue", ui-sans-serif, system-ui, sans-serif;
     --radius-card: 6px; --radius-pill: 999px; --rule-hair: 1px;
   --shadow-card: 0 20px 40px oklch(20% 0 0 / 0.16); --shadow-rest: none;
-  --tracking-display: -0.025em; --display-weight: 700;
+  --stars: 0; --tracking-display: -0.025em; --display-weight: 700;
 }
 
 [data-mode="dark"] {
@@ -27,7 +27,7 @@
   --color-ink: oklch(94% 0.005 255); --color-ink-2: oklch(84% 0.006 255); --color-muted: oklch(70% 0.008 255);
   --color-rule: oklch(36% 0.06 258); --color-rule-2: oklch(30% 0.05 258);
   --color-accent: oklch(76% 0.14 45); --color-accent-ink: oklch(21% 0.045 258); --color-accent-soft: oklch(28% 0.06 35); --color-accent-soft-ink: oklch(90% 0.05 45);
-  --color-focus: oklch(78% 0.14 45); --shadow-card: none; --color-grad-end: oklch(84% 0.1 230); --color-band: oklch(33% 0.12 258); --color-band-soft: oklch(86% 0.05 258);
+  --color-focus: oklch(78% 0.14 45); --stars: 1; --shadow-card: none; --color-grad-end: oklch(84% 0.1 230); --color-band: oklch(33% 0.12 258); --color-band-soft: oklch(86% 0.05 258);
 }
 @media (prefers-color-scheme: dark) {
   :root:not([data-mode]) {
@@ -36,7 +36,7 @@
   --color-ink: oklch(94% 0.005 255); --color-ink-2: oklch(84% 0.006 255); --color-muted: oklch(70% 0.008 255);
   --color-rule: oklch(36% 0.06 258); --color-rule-2: oklch(30% 0.05 258);
   --color-accent: oklch(76% 0.14 45); --color-accent-ink: oklch(21% 0.045 258); --color-accent-soft: oklch(28% 0.06 35); --color-accent-soft-ink: oklch(90% 0.05 45);
-  --color-focus: oklch(78% 0.14 45); --shadow-card: none; --color-grad-end: oklch(84% 0.1 230); --color-band: oklch(33% 0.12 258); --color-band-soft: oklch(86% 0.05 258);
+  --color-focus: oklch(78% 0.14 45); --stars: 1; --shadow-card: none; --color-grad-end: oklch(84% 0.1 230); --color-band: oklch(33% 0.12 258); --color-band-soft: oklch(86% 0.05 258);
   }
 }
 [data-mode="light"] { color-scheme: light; }
