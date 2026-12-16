@@ -1,5 +1,6 @@
 "use client";
 
+import Container from "../Container/Container";
 import styles from "./Footer.module.scss";
 
 interface FooterProps {
@@ -9,24 +10,30 @@ interface FooterProps {
 export default function Footer({ onOpenLegal }: FooterProps) {
   return (
     <footer className={styles.footer}>
-      <div className={styles.left}>
-        © 2026 <span className={styles.brand}><strong>Prima</strong>flow</span> · Freelancer · Norddeutschland
-      </div>
-      <div className={styles.right}>
-        <button
-          className={styles.link}
-          onClick={() => onOpenLegal("impressum")}
-        >
-          Impressum
-        </button>
-        <span className={styles.sep}>&nbsp;·&nbsp;</span>
-        <button
-          className={styles.link}
-          onClick={() => onOpenLegal("datenschutz")}
-        >
-          Datenschutz
-        </button>
-      </div>
+      <Container>
+        <p className={`display-s ${styles.statement}`}>
+          Komplexe Systeme, einfach gelöst.
+        </p>
+        <div className={styles.bottom}>
+          <p className={styles.copy}>
+            © 2026 <span className={styles.brand}><strong>Prima</strong>flow</span>, Freelancer in Norddeutschland
+          </p>
+          <div className={styles.links}>
+            <button
+              className={styles.link}
+              onClick={() => onOpenLegal("impressum")}
+            >
+              Impressum
+            </button>
+            <button
+              className={styles.link}
+              onClick={() => onOpenLegal("datenschutz")}
+            >
+              Datenschutz
+            </button>
+          </div>
+        </div>
+      </Container>
     </footer>
   );
 }

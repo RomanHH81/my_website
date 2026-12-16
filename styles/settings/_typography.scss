@@ -1,70 +1,48 @@
-// Local font declarations
+// Epilogue, self-hosted variable font (no third-party font requests)
 @font-face {
-  font-family: 'Space Mono';
+  font-family: 'Epilogue';
   font-style: normal;
-  font-weight: 400;
+  font-weight: 100 900;
   font-display: swap;
-  src: url('/fonts/SpaceMono-Regular.ttf') format('truetype');
+  src: url('/fonts/epilogue-latin-wght-normal.woff2') format('woff2-variations');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
 }
 
 @font-face {
-  font-family: 'Space Mono';
+  font-family: 'Epilogue';
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+  src: url('/fonts/epilogue-latin-ext-wght-normal.woff2') format('woff2-variations');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+
+@font-face {
+  font-family: 'Fraunces';
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+  src: url('/fonts/fraunces-latin-wght-normal.woff2') format('woff2-variations');
+}
+
+@font-face {
+  font-family: 'Fraunces';
   font-style: italic;
-  font-weight: 400;
+  font-weight: 100 900;
   font-display: swap;
-  src: url('/fonts/SpaceMono-Italic.ttf') format('truetype');
-}
-
-@font-face {
-  font-family: 'Space Mono';
-  font-style: normal;
-  font-weight: 700;
-  font-display: swap;
-  src: url('/fonts/SpaceMono-Bold.ttf') format('truetype');
-}
-
-@font-face {
-  font-family: 'Syne';
-  font-style: normal;
-  font-weight: 400;
-  font-display: swap;
-  src: url('/fonts/Syne-Regular.ttf') format('truetype');
-}
-
-@font-face {
-  font-family: 'Syne';
-  font-style: normal;
-  font-weight: 600;
-  font-display: swap;
-  src: url('/fonts/Syne-SemiBold.ttf') format('truetype');
-}
-
-@font-face {
-  font-family: 'Syne';
-  font-style: normal;
-  font-weight: 700;
-  font-display: swap;
-  src: url('/fonts/Syne-Bold.ttf') format('truetype');
-}
-
-@font-face {
-  font-family: 'Syne';
-  font-style: normal;
-  font-weight: 800;
-  font-display: swap;
-  src: url('/fonts/Syne-ExtraBold.ttf') format('truetype');
+  src: url('/fonts/fraunces-latin-wght-italic.woff2') format('woff2-variations');
 }
 
 // Font stacks
-$font-body: 'Syne', sans-serif;
-$font-mono: 'Space Mono', monospace;
+$font-body: 'Epilogue', ui-sans-serif, system-ui, sans-serif;
+$font-mono: 'Epilogue', ui-sans-serif, system-ui, sans-serif;
 
 // Font sizes
-$fs-xs: 0.62rem;
-$fs-sm: 0.65rem;
-$fs-base: 0.78rem;
-$fs-md: 0.85rem;
-$fs-body: 0.92rem;
+$fs-xs: 0.8125rem;
+$fs-sm: 0.875rem;
+$fs-base: 0.9375rem;
+$fs-md: 1rem;
+$fs-body: 1rem;
 $fs-lg: 1rem;
 $fs-xl: 1.05rem;
 $fs-2xl: 1.4rem;

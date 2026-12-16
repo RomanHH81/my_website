@@ -1,64 +1,62 @@
-@use "../../../../styles/settings" as s;
-@use "../../../../styles/mixins" as m;
-
 .footer {
-  border-top: 1px solid s.$border;
-  padding: 2rem 4rem;
+  margin-top: var(--space-3xl);
+  padding-block: var(--space-3xl) var(--space-xl);
+  background: var(--color-band);
+  color: var(--color-band-ink);
+}
+
+.statement {
+  max-width: 16ch;
+  margin-bottom: var(--space-3xl);
+  font-family: var(--font-display);
+  font-size: var(--text-display-s);
+  font-weight: var(--display-weight);
+  letter-spacing: var(--tracking-display);
+  line-height: 1.02;
+  text-wrap: balance;
+}
+
+.bottom {
   display: flex;
+  flex-wrap: wrap;
   justify-content: space-between;
   align-items: center;
-  background: s.$surface;
-  position: relative;
-  z-index: 1;
-
-  @include m.respond-to(md) {
-    flex-direction: column;
-    gap: 0.5rem;
-    text-align: center;
-    padding: 1.5rem;
-  }
+  gap: var(--space-md) var(--space-lg);
+  padding-top: var(--space-lg);
+  border-top: var(--rule-hair) solid oklch(100% 0 0 / 0.25);
+  font-size: var(--text-sm);
 }
 
-.left {
-  font-family: s.$font-mono;
-  font-size: 0.7rem;
-  color: s.$muted;
-  letter-spacing: s.$ls-md;
+.copy {
+  color: var(--color-band-soft);
 }
 
-.right {
-  font-family: s.$font-mono;
-  font-size: 0.7rem;
-  color: s.$muted;
-  letter-spacing: s.$ls-md;
+.brand strong {
+  font-weight: 700;
+}
+
+.links {
+  display: flex;
+  gap: var(--space-lg);
 }
 
 .link {
-  background: none;
-  border: none;
-  color: s.$accent;
-  font-family: inherit;
-  font-size: inherit;
-  letter-spacing: inherit;
-  cursor: pointer;
+  min-height: 44px;
   padding: 0;
-  text-decoration: none;
-  transition: color 0.2s;
+  border: 0;
+  background: none;
+  color: var(--color-band-ink);
+  font: inherit;
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 0.16em;
+  cursor: pointer;
 
   &:hover {
-    text-decoration: underline;
+    text-decoration-color: var(--color-band-soft);
   }
-}
 
-.sep {
-  color: s.$muted;
-}
-
-.brand {
-  color: s.$text;
-  
-  strong {
-    font-weight: s.$fw-extrabold;
-    color: s.$accent;
+  &:active {
+    transform: translateY(1px);
   }
 }

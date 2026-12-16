@@ -1,8 +1,10 @@
 "use client";
 
 import { useEffect, useRef, useState, type FormEvent } from "react";
+import { BRIEF_EVENT, type Brief } from "@/lib/projectAssistant";
 import Section from "@/components/layout/Section/Section";
-import { Card, Text, Flex, Grid, Box, TextField, TextArea, Select, Button } from "@radix-ui/themes";
+import { Text, Flex, Grid, Box, TextField, TextArea, Select } from "@radix-ui/themes";
+import ContactChannels from "@/components/ui/ContactChannels/ContactChannels";
 import styles from "./Contact.module.scss";
 
 // Felder, die wir an /api/contact (und damit an n8n) senden.
@@ -33,6 +35,20 @@ export default function Contact() {
     | { kind: "error"; message: string }
   >({ kind: "idle" });
   const sectionRef = useRef<HTMLDivElement>(null);
+
+  const [briefNotice, setBriefNotice] = useState(false);
+  useEffect(() => {
+    const receive = (event: Event) => {
+      const brief = (event as CustomEvent<Brief>).detail;
+      if (!brief || typeof brief.message !== "string" || !["web", "automation", "infra", "design", "other"].includes(brief.interest)) return;
+      setForm((prev) => ({ ...prev, interest: brief.interest, message: [prev.message.trim(), brief.message].filter(Boolean).join("\n\n") }));
+      setStatus({ kind: "idle" });
+      setBriefNotice(true);
+    };
+    window.addEventListener(BRIEF_EVENT, receive);
+    return () => window.removeEventListener(BRIEF_EVENT, receive);
+  }, []);
+
 
   useEffect(() => {
     const observer = new IntersectionObserver(
@@ -66,8 +82,8 @@ export default function Contact() {
         body: JSON.stringify(form),
       });
       if (!res.ok) {
-        const detail = await res.text().catch(() => "");
-        throw new Error(detail || `Server-Fehler ${res.status}`);
+        const detail = await res.json().catch(() => null);
+        throw new Error(typeof detail?.error === "string" ? detail.error : "Der Versand ist gerade nicht möglich.");
       }
       setStatus({ kind: "ok" });
       setForm(initialState);
@@ -85,33 +101,34 @@ export default function Contact() {
   return (
     <Section
       id="contact"
-      label="Jetzt starten"
       title="Lass uns reden."
       className={styles.contact}
     >
       <div ref={sectionRef}>
-        <Card size="4" variant="surface" className={styles.contactCard}>
+        <div className={styles.contactCard}>
           {!submitted && (
+            <div className={styles.intro}>
             <p className={`${styles.sub} reveal`}>
-              Du hast ein Projekt, ein Problem oder eine Idee? Schreib mir — ich
+              Du hast ein Projekt, ein Problem oder eine Idee? Schreib mir, ich
               melde mich in der Regel innerhalb von 24 Stunden.
             </p>
+            <ContactChannels />
+            </div>
           )}
 
           {submitted ? (
             // Kein `reveal` hier: der IntersectionObserver läuft nur beim Mount und
             // würde dieses nachträglich gerenderte Element nie sichtbar schalten.
             <div className={styles.success}>
-              <div className={styles.successIcon}>✓</div>
-              <p>Danke — deine Nachricht ist angekommen!</p>
+              <p>Danke, deine Nachricht ist angekommen!</p>
               <p className={styles.successHint}>
-                Du bekommst in den nächsten Minuten eine Bestätigung per E-Mail.
-                Ich schaue mir deine Anfrage persönlich an und melde mich in der
-                Regel innerhalb von 24 Stunden bei dir.
+                Deine Anfrage wurde an die Verarbeitung übergeben.
+                Ich schaue sie mir persönlich an.
               </p>
             </div>
           ) : (
             <form className={`${styles.form} reveal`} onSubmit={handleSubmit} noValidate>
+              {briefNotice && <p role="status">Deine Projektzusammenfassung wurde ergänzt. Bitte prüfe sie vor dem Absenden.</p>}
               {/* Honeypot: fuer Menschen unsichtbar (off-screen, nicht display:none,
                   damit simple Bot-Checks es trotzdem ausfuellen), fuer Screenreader
                   per aria-hidden ausgeblendet. */}
@@ -127,8 +144,11 @@ export default function Contact() {
               />
               <Grid columns={{ initial: "1", md: "2" }} gap="4" mb="4">
                 <Flex direction="column" gap="1">
-                  <Text size="1" weight="bold" color="gray" className={styles.label}>NAME</Text>
+                  <Text size="2" weight="bold" className={styles.label}>Name</Text>
                   <TextField.Root
+                    id="contact-name"
+                    aria-label="Name"
+                    maxLength={120}
                     placeholder="Max Mustermann"
                     required
                     size="3"
@@ -138,9 +158,11 @@ export default function Contact() {
                   />
                 </Flex>
                 <Flex direction="column" gap="1">
-                  <Text size="1" weight="bold" color="gray" className={styles.label}>E-MAIL</Text>
+                  <Text size="2" weight="bold" className={styles.label}>E-Mail</Text>
                   <TextField.Root
                     type="email"
+                    aria-label="E-Mail"
+                    maxLength={254}
                     placeholder="max@beispiel.de"
                     required
                     size="3"
@@ -152,7 +174,7 @@ export default function Contact() {
               </Grid>
 
               <Flex direction="column" gap="1" mb="4">
-                <Text size="1" weight="bold" color="gray" className={styles.label}>ICH INTERESSIERE MICH FÜR …</Text>
+                <Text size="2" weight="bold" className={styles.label}>Ich interessiere mich für …</Text>
                 <Select.Root
                   size="3"
                   value={form.interest}
@@ -171,8 +193,11 @@ export default function Contact() {
               </Flex>
 
               <Flex direction="column" gap="1" mb="6">
-                <Text size="1" weight="bold" color="gray" className={styles.label}>NACHRICHT</Text>
+                <Text size="2" weight="bold" className={styles.label}>Nachricht</Text>
                 <TextArea
+                  id="contact-message"
+                  aria-label="Nachricht"
+                  maxLength={6000}
                   placeholder="Kurze Beschreibung deines Projekts oder deiner Anfrage …"
                   size="3"
                   required
@@ -191,14 +216,15 @@ export default function Contact() {
                 </Box>
               )}
 
+              <p className={styles.successHint}>Erst mit „Nachricht senden“ werden deine Angaben an den Website-Server und die eingerichtete Anfrageverarbeitung übermittelt. <a href="/datenschutz">Datenschutz</a></p>
               <Flex justify="end">
-                <button type="submit" className={styles.btnPrimary} disabled={submitting}>
-                  {submitting ? "Wird gesendet …" : "Nachricht senden →"}
+                <button type="submit" className="btn btn--primary" disabled={submitting}>
+                  {submitting ? "Wird gesendet …" : "Nachricht senden"}
                 </button>
               </Flex>
             </form>
           )}
-        </Card>
+        </div>
       </div>
     </Section>
   );

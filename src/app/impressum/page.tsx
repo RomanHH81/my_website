@@ -19,7 +19,7 @@ export default function Impressum() {
           <div className={styles.block}>
             <p>
               <strong><span className={styles.placeholder}>[Dein Name]</span></strong><br />
-              Freelancer — Webentwicklung &amp; Automatisierung<br />
+              Freelancer, Webentwicklung &amp; Automatisierung<br />
               <span className={styles.placeholder}>[Straße und Hausnummer]</span><br />
               <span className={styles.placeholder}>[PLZ]</span> <span className={styles.placeholder}>[Ort]</span><br />
               Deutschland
@@ -44,8 +44,8 @@ export default function Impressum() {
               <span className={styles.placeholder}>[USt-IdNr.]</span>
             </p>
             <p>
-              <strong>Hinweis:</strong> Als Kleinunternehmer im Sinne von § 19 UStG wird keine Umsatzsteuer berechnet
-              — sofern zutreffend, bitte entsprechend anpassen.
+              <strong>Hinweis:</strong> Als Kleinunternehmer im Sinne von § 19 UStG wird keine Umsatzsteuer berechnet,
+              sofern zutreffend, bitte entsprechend anpassen.
             </p>
           </div>
         </div>

@@ -1,127 +1,73 @@
-@use "../../../../styles/settings" as s;
-@use "../../../../styles/mixins" as m;
-
 .contactCard {
-  width: 100%;
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  column-gap: var(--gap-columns);
+  row-gap: var(--space-xl);
+  padding: var(--space-2xl);
+  border: var(--rule-hair) solid var(--color-rule);
+  border-radius: calc(var(--radius-xl) + 8px);
+  background:
+    var(--color-paper-2);
+}
+
+.intro {
+  grid-column: 1 / span 5;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-xl);
+  min-width: 0;
 }
 
 .sub {
-  font-size: s.$fs-lg;
-  color: s.$muted;
-  line-height: s.$lh-relaxed;
-  margin-bottom: 2rem;
+  font-size: var(--text-lead);
+  line-height: 1.5;
+  color: var(--color-ink-2);
 }
 
 .form {
-  display: flex;
-  flex-direction: column;
+  grid-column: 7 / span 6;
+  min-width: 0;
+  padding: var(--space-xl);
+  border: var(--rule-hair) solid var(--color-rule);
+  border-radius: var(--radius-xl);
+  background: var(--color-paper);
+
 }
 
 .label {
-  font-family: s.$font-mono;
-  letter-spacing: s.$ls-xl;
-}
-
-.btnPrimary {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.6rem;
-  background: s.$accent;
-  color: s.$black;
-  font-family: s.$font-mono;
-  font-size: s.$fs-base;
-  font-weight: s.$fw-bold;
-  letter-spacing: s.$ls-lg;
-  text-transform: uppercase;
-  padding: 0.9rem 2rem;
-  border: none;
-  cursor: pointer;
-  transition: all 0.2s;
-  clip-path: polygon(
-    0 0,
-    calc(100% - 12px) 0,
-    100% 12px,
-    100% 100%,
-    12px 100%,
-    0 calc(100% - 12px)
-  );
-
-  &:hover {
-    background: s.$white;
-    transform: translateY(-2px);
-  }
+  color: var(--color-ink);
 }
 
 .success {
-  text-align: center;
-  padding: 2rem;
-  animation: successIn 0.6s ease both;
-
-  .successIcon {
-    font-size: 3rem;
-    margin-bottom: 1rem;
-    color: s.$accent;
-  }
-
-  p {
-    font-family: s.$font-mono;
-    font-size: 0.85rem;
-    color: s.$accent;
-    letter-spacing: s.$ls-lg;
-    text-transform: uppercase;
-  }
-
-  .successHint {
-    margin-top: 0.75rem;
-    max-width: 46ch;
-    margin-inline: auto;
-    color: s.$muted;
-    font-size: s.$fs-sm;
-    line-height: s.$lh-relaxed;
-    letter-spacing: s.$ls-sm;
-    text-transform: none;
-    font-family: s.$font-body;
-  }
+  grid-column: 1 / span 7;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-md);
+  padding-block: var(--space-lg);
+  border-top: var(--rule-hair) solid var(--color-ink);
+  font-size: var(--text-lead);
 }
 
-@keyframes successIn {
-  from {
-    opacity: 0;
-    transform: translateY(16px);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
+.successHint {
+  font-size: var(--text-md);
+  color: var(--color-ink-2);
 }
 
 .errorBox {
-  padding: 0.75rem 1rem;
-  border-left: 3px solid #c1272d;
-  background: rgba(193, 39, 45, 0.06);
-  border-radius: 4px;
+  padding: var(--space-md);
+  border: var(--rule-hair) solid var(--color-error);
+  border-radius: 10px;
+}
 
-  a {
-    color: inherit;
-    text-decoration: underline;
+@media (max-width: 60rem) {
+  .contactCard {
+    grid-template-columns: minmax(0, 1fr);
+    padding: var(--space-lg);
   }
-}
 
-.btnPrimary:disabled {
-  opacity: 0.55;
-  cursor: not-allowed;
-  transform: none;
-}
-
-.reveal {
-  opacity: 0;
-  transform: translateY(30px);
-  transition:
-    opacity 0.8s ease,
-    transform 0.8s ease;
-
-  &:global(.visible) {
-    opacity: 1;
-    transform: translateY(0);
+  .intro,
+  .form,
+  .success {
+    grid-column: 1 / -1;
   }
 }

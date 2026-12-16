@@ -1,86 +1,47 @@
-"use client";
-
-import { useEffect, useRef } from "react";
 import Container from "@/components/layout/Container/Container";
-import { Flex, Text, Box, Grid } from "@radix-ui/themes";
 import styles from "./Hero.module.scss";
 
-const stats = [
-  { number: "100%", label: "DSGVO-konform", delay: 0 },
-  { number: "Self-hosted", label: "Deine Daten, dein Server", delay: 0.1 },
-  { number: "n8n + mehr", label: "Moderne Tech-Stack", delay: 0.2 },
-  { number: "Nord DE", label: "Ansässig in Norddeutschland", delay: 0.3 },
+const facts = [
+  { title: "Websites mit Aufgabe", text: "Vom ersten Eindruck bis zur Anfrage" },
+  { title: "Abläufe, die mitdenken", text: "Weniger kopieren, suchen und nachfassen" },
+  { title: "Bewusst mit Daten", text: "Eigener Server, wo es sinnvoll ist" },
+  { title: "Roman. Direkt.", text: "Aus Escheburg bei Hamburg" },
 ];
 
 export default function Hero() {
-  const wrapperRef = useRef<HTMLDivElement>(null);
-
-  useEffect(() => {
-    const observer = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((e) => {
-          if (e.isIntersecting) e.target.classList.add("visible");
-        });
-      },
-      { threshold: 0.12 },
-    );
-
-    const reveals = wrapperRef.current?.querySelectorAll(".reveal") ?? [];
-    reveals.forEach((el) => observer.observe(el));
-
-    return () => observer.disconnect();
-  }, []);
-
   return (
-    <div ref={wrapperRef}>
-      <section id="hero" className={styles.hero} aria-labelledby="hero-heading">
-        <Container>
-          <div className={styles.tag} aria-hidden="true">
-            Freelance · Automatisierung · KI · Web
-          </div>
-          <h1 className={styles.headline} id="hero-heading">
-            <div className={styles.brand}>
-              <span className={styles.brandBold}>Prima</span>
-              <span className={styles.brandRegular}>flow</span>
+    <section id="hero" className={styles.hero} aria-labelledby="hero-heading">
+      <Container>
+        <div className={styles.grid}>
+          <div className={styles.text}>
+            <p className={styles.eyebrow}>Roman / Websites & Automatisierung / Norddeutschland</p>
+            <h1 className={styles.headline} id="hero-heading">
+              Weniger Handarbeit.<br /><span className={styles.accent}>Mehr Freiraum.</span>
+            </h1>
+            <p className={`lead ${styles.sub}`}>
+              Ich baue Websites und verbinde die Arbeit dahinter. Damit kleine
+              Betriebe weniger Zeit mit Zetteln, Listen und wiederkehrenden Aufgaben verbringen.
+            </p>
+            <div className={styles.cta}>
+              <a href="#portfolio" className="btn btn--primary">Meine Projekte entdecken ↗</a>
+              <a href="#assistant" className="btn">Projekt-Assistent starten</a>
             </div>
-            Komplexe Systeme,
-            <br />
-            <span className={styles.accentWord}>einfach gelöst.</span>
-          </h1>
-          <p className={styles.sub}>
-            Automatisierte Workflows, professionelle Websites und smarte
-            Infrastruktur — DSGVO-konform, self-hosted und auf dein Business
-            zugeschnitten.
-          </p>
-          <div className={styles.cta}>
-            <a href="#contact" className={styles.btnPrimary}>
-              Projekt anfragen →
-            </a>
-            <a href="#services" className={styles.btnSecondary}>
-              Leistungen ansehen
-            </a>
           </div>
-        </Container>
-      </section>
-
-      <div className={styles.statsBarWrapper}>
-        <Grid columns={{ initial: "1", md: "4" }} className={styles.statsBar}>
-          {stats.map(({ number, label, delay }) => (
-            <Box
-              key={label}
-              className={`${styles.statItem} reveal`}
-              style={{ transitionDelay: `${delay}s` }}
-            >
-              <Text size="8" weight="bold" className={styles.statNumber}>
-                {number}
-              </Text>
-              <Text size="1" className={styles.statLabel}>
-                {label}
-              </Text>
-            </Box>
-          ))}
-        </Grid>
-      </div>
-    </div>
+          <div className={styles.workbench}>
+            <div className={styles.benchHeader}><span>Aus meiner digitalen Werkstatt</span><span aria-hidden="true">↗</span></div>
+            <p className={styles.benchTitle}>Die Website ist<br />erst der Anfang.</p>
+            <ol className={styles.flow} aria-label="Beispiel für einen geplanten Anfrageablauf">
+              <li><span>01</span><strong>Eine Anfrage kommt rein.</strong><small>Über deine Website</small></li>
+              <li><span>02</span><strong>Alles findet seinen Platz.</strong><small>Geordnet statt im Postfach verteilt</small></li>
+              <li><span>03</span><strong>Du hast den Überblick.</strong><small>Und kümmerst dich um den nächsten Schritt</small></li>
+            </ol>
+            <a href="#automation" className={styles.benchLink}>So könnte das zusammenarbeiten <span aria-hidden="true">→</span></a>
+          </div>
+        </div>
+        <ul className={styles.factList} aria-label="Was mir wichtig ist">
+          {facts.map(({ title, text }) => <li key={title} className={styles.fact}><strong className={styles.factTitle}>{title}</strong><span className={styles.factText}>{text}</span></li>)}
+        </ul>
+      </Container>
+    </section>
   );
 }

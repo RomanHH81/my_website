@@ -17,14 +17,6 @@ export default function ThemedProjectPreview({ title, domain, light, dark }: Pro
 
   return (
     <div className={styles.previewContainer}>
-      <div className={styles.browserHeader}>
-        <div className={styles.dots}>
-          <span className={styles.dot}></span>
-          <span className={styles.dot}></span>
-          <span className={styles.dot}></span>
-        </div>
-        <div className={styles.addressBar}>{domain}</div>
-      </div>
       <div className={styles.imageWrapper}>
         {previews.map(({ src, mode }) => (
           <Image

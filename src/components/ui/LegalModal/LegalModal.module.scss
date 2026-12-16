@@ -4,7 +4,6 @@
   position: fixed;
   inset: 0;
   background: rgba(0, 0, 0, 0.7);
-  backdrop-filter: blur(4px);
   z-index: 9998;
   display: flex;
   align-items: center;
@@ -65,8 +64,7 @@
   font-family: s.$font-mono;
   font-size: 0.7rem;
   color: s.$accent;
-  letter-spacing: 0.2em;
-  text-transform: uppercase;
+  letter-spacing: 0;
   margin-bottom: 1rem;
   display: flex;
   align-items: center;
@@ -114,8 +112,7 @@
   font-family: s.$font-mono;
   font-size: 0.7rem;
   color: s.$accent;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
+  letter-spacing: 0;
   margin-bottom: 1rem;
 }
 
@@ -155,7 +152,7 @@
   background: rgba(0, 229, 160, 0.06);
   border: 1px solid rgba(0, 229, 160, 0.2);
   padding: 0.15rem 0.5rem;
-  letter-spacing: 0.05em;
+  letter-spacing: 0;
 }
 
 @keyframes fadeIn {

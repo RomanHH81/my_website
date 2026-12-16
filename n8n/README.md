@@ -1,8 +1,8 @@
 # n8n-Workflows für primaflow.de
 
-Workflows für die Lead-Automation des Kontaktformulars auf
-[primaflow.de](https://primaflow.de). Läuft auf einem self-hosted
-[n8n](https://n8n.io/) auf `n8n.primaflow.de` (Netcup-VPS Nürnberg).
+Lokale Workflow-Entwürfe für das Kontaktformular und den Projekt-Assistenten.
+Die n8n-Instanz läuft laut Projektinhaber auf demselben VPS wie die Website.
+Die Einrichtung dieser Workflows auf dem VPS wurde hier nicht geprüft oder vorgenommen.
 
 ## Enthaltene Workflows
 
@@ -134,3 +134,75 @@ und prüft, ob 200 zurückkommt. Alle Geschäftslogik (Spam-Filter,
 Lead-Scoring, CRM-Sync, Follow-up-Sequenzen) gehört in n8n. So
 bleibt die Website klein und du kannst den Workflow jederzeit
 erweitern, ohne das Frontend anzufassen.
+
+
+## Projekt-Assistent: neue Anfrageverarbeitung (lokal vorbereitet)
+
+`workflows/project-inquiry.json` ist ein zusätzlicher, inaktiver Importentwurf.
+Er ersetzt bei Verwendung den bisherigen `lead-handling.json`-Endpunkt; nicht beide
+für dieselbe Anfrage aufrufen.
+
+Der Assistent funktioniert ohne n8n und ohne LLM vollständig im Browser. Er sendet
+keine einzelnen Fragen, Antworten oder Suchbegriffe. Erst die vom Besucher ins
+Kontaktformular übernommene, dort editierbare Zusammenfassung wird zusammen mit
+Name, E-Mail und gewähltem Thema nach Klick auf „Nachricht senden“ übermittelt.
+Es gibt keinen PDF-Upload und keine KI-Verarbeitung.
+
+### Vorgesehener Ablauf
+
+1. Webhook `POST /webhook/primaflow-project-inquiry` mit Header Auth.
+2. Pflichtfelder und Längen prüfen; nur erlaubte Themen übernehmen.
+3. Anfrage in der oben beschriebenen Tabelle `leads` speichern. SQL-Werte werden
+   als Query-Parameter gebunden, nicht in den SQL-Text eingesetzt.
+4. Erst nach erfolgreichem Insert mit `{"accepted": true}` antworten.
+5. Interne Text-Mail an Roman schicken. Keine automatische Mail an den Besucher.
+
+Die Bestätigung bedeutet „gespeichert“, nicht „Benachrichtigung zugestellt“.
+Scheitert die Mail nach dem Insert, bleibt die Anfrage in der Datenbank.
+Fehlerüberwachung und Wiederaufnahme der internen Benachrichtigung müssen für den
+VPS-Betrieb eingerichtet werden. Bei einem Timeout nach dem Speichern kann ein
+erneuter Versand eine doppelte Anfrage erzeugen; es gibt noch keine persistente
+Idempotenz-Verwaltung. Die Website wiederholt daher nicht automatisch.
+
+### Einrichtung auf dem VPS, wenn die Veröffentlichung ansteht
+
+- Tabelle `leads` aus dem vorhandenen Schema anlegen oder prüfen.
+- JSON in n8n importieren. Der Workflow ist inaktiv und enthält keine Credentials.
+- Am Webhook ein Header-Auth-Credential auswählen: Header `X-Webhook-Secret`, Wert
+  ein eigener geheimer Wert. Ohne gültiges Credential darf der Workflow nicht
+  aktiviert werden.
+- Am Postgres-Node die Datenbank-Credentials auswählen.
+- Am Mail-Node SMTP-Credentials, zulässigen Absender und internen Empfänger prüfen.
+- Website und n8n können im gemeinsamen privaten Docker-Netz kommunizieren:
+  `http://n8n:5678/webhook/primaflow-project-inquiry` ist nur ein Beispiel.
+  Der Service-Name muss zur tatsächlichen Konfiguration passen. `localhost`
+  im Website-Container bezeichnet nicht den n8n-Container.
+- Bei einer öffentlichen Verbindung HTTPS verwenden. Den n8n-Editor nicht für die
+  Website freigeben; die Website braucht nur den konkreten Webhook.
+- Servervariablen `N8N_WEBHOOK_URL`, `N8N_WEBHOOK_SECRET` und nach einem kontrollierten
+  Test `N8N_CONTACT_ENABLED=true` setzen. Keine dieser Variablen bekommt ein
+  `NEXT_PUBLIC_`-Präfix. Solange `enabled` nicht exakt `true` ist, wird nichts gesendet.
+- Workflow aktivieren und Zustellung, Datenbankeintrag, Fehlerfall und Timeout mit
+  Testdaten prüfen. In dieser Änderung wurde kein produktiver Webhook aufgerufen.
+
+Erfolgreiche und fehlgeschlagene Ausführungsdaten werden im neuen Entwurf nicht
+in der n8n-Ausführungshistorie gespeichert. Manuelle Testausführungen können dennoch
+Daten zeigen/speichern. Aufbewahrung, Backups, Logs und die Datenschutzerklärung
+müssen zur tatsächlichen Einrichtung passen.
+
+Der API-Endpunkt begrenzt die Payload auf 16 KiB, validiert Felder und erlaubt
+fünf Anfragen pro IP in zehn Minuten. Das vorhandene Rate-Limit liegt im Speicher
+eines Website-Prozesses; bei mehreren Instanzen und hinter einem Proxy müssen
+IP-Header und ein gemeinsamer Rate-Limit-Speicher passend konfiguriert werden.
+
+### Weitere sinnvolle Ausbauschritte
+
+- Themen aus dem Formular gezielt verschiedenen Bearbeitungslisten zuordnen.
+- Interne Erinnerung für unbearbeitete Anfragen, sobald eine Statusverwaltung existiert.
+- Fehlerworkflow für fehlgeschlagene interne Benachrichtigungen.
+- PDF-Verarbeitung als eigener Ablauf mit Upload-Prüfung, separatem Speicher und
+  ausdrücklicher Freigabe. Der Assistent behauptet nicht, dass dieser Ablauf läuft.
+
+Quellen für die Import-Konfiguration:
+[Webhook](https://docs.n8n.io/integrations/builtin/core-nodes/n8n-nodes-base.webhook/),
+[Respond to Webhook](https://docs.n8n.io/integrations/builtin/core-nodes/n8n-nodes-base.respondtowebhook/).

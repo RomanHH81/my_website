@@ -34,3 +34,22 @@ You can check out [the Next.js GitHub repository](https://github.com/vercel/next
 The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
 
 Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+
+
+## Lokaler Projekt-Assistent
+
+Der Abschnitt `#assistant` bietet zehn geführte Projektvorlagen und eine lokale
+Suche in 32 hinterlegten Antworten. Kein LLM, keine zusätzliche npm-Abhängigkeit,
+keine Chat-Telemetrie. Daten und Suchlogik liegen in
+`src/lib/projectAssistant.ts`, die Oberfläche in
+`src/components/sections/ProjectAssistant/`.
+
+Die Gesprächsauswahl bleibt im React-Arbeitsspeicher. „Ins Kontaktformular
+übernehmen“ ergänzt die bestehende Nachricht, ohne sie zu versenden. Erst der
+Formular-Submit erreicht `/api/contact`. Ohne aktivierte n8n-Konfiguration antwortet
+der Server mit 503 statt eine Zustellung vorzutäuschen. Die Anbindung und der
+inaktive n8n-Importentwurf sind in `n8n/README.md` beschrieben.
+
+`npm test` prüft Wissenssuche, Projektzusammenfassungen, Validierung und die
+n8n-Übergabe mit einem lokalen Fetch-Stub. Erfordert Node.js 22.18+ wegen nativer
+TypeScript-Unterstützung; keine produktiven Dienste werden angesprochen.

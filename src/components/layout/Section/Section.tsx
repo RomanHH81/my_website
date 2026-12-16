@@ -3,7 +3,6 @@ import styles from "./Section.module.scss";
 
 interface SectionProps {
   id: string;
-  label?: string;
   title: string;
   children: React.ReactNode;
   className?: string;
@@ -11,7 +10,6 @@ interface SectionProps {
 
 export default function Section({
   id,
-  label,
   title,
   children,
   className = "",
@@ -23,18 +21,9 @@ export default function Section({
       aria-labelledby={`${id}-heading`}
     >
       <Container>
-        <div className={styles.sectionHeader}>
-          <div>
-            {label && (
-              <div className={styles.sectionLabel} aria-hidden="true">
-                {label}
-              </div>
-            )}
-            <h2 className={styles.sectionTitle} id={`${id}-heading`}>
-              {title}
-            </h2>
-          </div>
-        </div>
+        <h2 className={styles.sectionTitle} id={`${id}-heading`}>
+          {title}
+        </h2>
         <div className={styles.sectionBody}>{children}</div>
       </Container>
     </section>

@@ -1,30 +1,26 @@
-// Theme variables that adapt to Radix UI and light/dark mode
-$bg: var(--color-background);
-$surface: var(--gray-2);
-$border: var(--gray-4);
-$accent: #00d1ff; // Cyber-Blue
-$accent2: #00e5a0; // Turquoise
-$accent3: #bc13fe; // Violet
-$text: var(--color-text);
-$muted: var(--gray-11);
-$card: var(--gray-2);
+// Hallmark Ink tokens (src/app/tokens.css) drive every colour; these names map the old SCSS vocabulary onto them.
+$bg: var(--color-paper);
+$surface: var(--color-paper-2);
+$border: var(--color-rule);
+$accent: var(--color-accent);
+$accent2: var(--color-ink);
+$accent3: var(--color-ink-2);
+$text: var(--color-ink);
+$muted: var(--color-muted);
+$card: var(--color-paper-2);
 
-$black: #000000;
-$white: #ffffff;
+$black: var(--color-ink);
+$white: var(--color-paper);
 
-// Hover states
-$card-hover: var(--gray-3);
-$terminal-bg: #0d0d16; // Terminal stays dark for aesthetic
+$card-hover: var(--color-paper-3);
+$terminal-bg: var(--color-paper-2);
 
-// Accent with opacity
-$accent-border: rgba(0, 209, 255, 0.2);
-$accent-grid: rgba(0, 209, 255, 0.03);
+$accent-border: var(--color-rule);
+$accent-grid: transparent;
 
-// Nav
-$nav-bg: var(--color-panel-background);
-$nav-mobile-bg: var(--color-panel-background);
+$nav-bg: var(--color-paper);
+$nav-mobile-bg: var(--color-paper);
 
-// Terminal dots
-$dot-red: #ff5f56;
-$dot-yellow: #ffbd2e;
-$dot-green: #27c93f;
+$dot-red: var(--color-error);
+$dot-yellow: var(--color-muted);
+$dot-green: var(--color-success);

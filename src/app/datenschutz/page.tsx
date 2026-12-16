@@ -38,8 +38,8 @@ export default function Datenschutz() {
             </p>
             <p>Dies sind:</p>
             <p>
-              Browsertyp und -version · verwendetes Betriebssystem · Referrer-URL ·
-              Hostname des zugreifenden Rechners · Uhrzeit der Serveranfrage · IP-Adresse
+              Browsertyp und -version; verwendetes Betriebssystem; Referrer-URL;
+              Hostname des zugreifenden Rechners; Uhrzeit der Serveranfrage; IP-Adresse
             </p>
             <p>
               Diese Daten werden nicht mit anderen Datenquellen zusammengeführt. Die Rechtsgrundlage für die
@@ -65,7 +65,7 @@ export default function Datenschutz() {
             <p>
               Die von dir im Kontaktformular eingegebenen Daten verbleiben bei uns, bis du uns zur Löschung
               aufforderst, deine Einwilligung zur Speicherung widerrufst oder der Zweck für die Datenspeicherung
-              entfällt. Zwingende gesetzliche Bestimmungen — insbesondere Aufbewahrungsfristen — bleiben unberührt.
+              entfällt. Zwingende gesetzliche Bestimmungen, insbesondere Aufbewahrungsfristen, bleiben unberührt.
             </p>
           </div>
         </div>
@@ -87,7 +87,7 @@ export default function Datenschutz() {
               kein Facebook Pixel o. ä.). Es werden keine Daten an externe Anbieter übertragen.
             </p>
             <p>
-              Sämtliche eingesetzten Schriften und Ressourcen werden <strong>lokal ausgeliefert</strong> — es
+              Sämtliche eingesetzten Schriften und Ressourcen werden <strong>lokal ausgeliefert</strong>, es
               erfolgen keine Anfragen an externe CDNs oder Font-Dienste.
             </p>
           </div>
@@ -98,11 +98,11 @@ export default function Datenschutz() {
           <div className={styles.block}>
             <p>Du hast gegenüber uns folgende Rechte bezüglich deiner personenbezogenen Daten:</p>
             <p>
-              <strong>Auskunft</strong> (Art. 15 DSGVO) ·{' '}
-              <strong>Berichtigung</strong> (Art. 16 DSGVO) ·{' '}
-              <strong>Löschung</strong> (Art. 17 DSGVO) ·{' '}
-              <strong>Einschränkung der Verarbeitung</strong> (Art. 18 DSGVO) ·{' '}
-              <strong>Datenübertragbarkeit</strong> (Art. 20 DSGVO) ·{' '}
+              <strong>Auskunft</strong> (Art. 15 DSGVO);{' '}
+              <strong>Berichtigung</strong> (Art. 16 DSGVO);{' '}
+              <strong>Löschung</strong> (Art. 17 DSGVO);{' '}
+              <strong>Einschränkung der Verarbeitung</strong> (Art. 18 DSGVO);{' '}
+              <strong>Datenübertragbarkeit</strong> (Art. 20 DSGVO);{' '}
               <strong>Widerspruch</strong> (Art. 21 DSGVO)
             </p>
             <p>

@@ -5,7 +5,6 @@
   position: fixed;
   inset: 0;
   background: rgba(0, 0, 0, 0.7);
-  backdrop-filter: blur(4px);
   z-index: 9999;
   display: flex;
   align-items: center;
@@ -134,7 +133,6 @@
   font-size: s.$fs-base;
   font-weight: s.$fw-bold;
   letter-spacing: s.$ls-lg;
-  text-transform: uppercase;
   padding: 0.6rem 1.25rem;
   border: none;
   cursor: pointer;
@@ -155,7 +153,6 @@
   font-family: s.$font-mono;
   font-size: s.$fs-base;
   letter-spacing: s.$ls-lg;
-  text-transform: uppercase;
   padding: 0.6rem 1.25rem;
   border: 1px solid s.$border;
   cursor: pointer;
@@ -172,7 +169,6 @@
   font-size: 0.6rem;
   color: s.$accent;
   letter-spacing: s.$ls-lg;
-  text-transform: uppercase;
   border: 1px solid s.$accent-border;
   padding: 0.1rem 0.4rem;
   margin-left: 0.5rem;

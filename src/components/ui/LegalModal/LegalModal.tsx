@@ -20,7 +20,7 @@ const impressumSections: Section[] = [
       <p>
         <strong>[Dein Name]</strong>
         <br />
-        Freelancer — Webentwicklung & Automatisierung
+        Freelancer, Webentwicklung & Automatisierung
         <br />
         [Straße und Hausnummer]
         <br />
@@ -49,7 +49,7 @@ const impressumSections: Section[] = [
         </p>
         <p>
           <strong>Hinweis:</strong> Als Kleinunternehmer im Sinne von § 19 UStG
-          wird keine Umsatzsteuer berechnet — sofern zutreffend, bitte
+          wird keine Umsatzsteuer berechnet, sofern zutreffend, bitte
           entsprechend anpassen.
         </p>
       </>
@@ -155,9 +155,9 @@ const datenschutzSections: Section[] = [
           übermittelt.
         </p>
         <p>
-          Dies sind: Browsertyp und -version · verwendetes Betriebssystem ·
-          Referrer-URL · Hostname des zugreifenden Rechners · Uhrzeit der
-          Serveranfrage · IP-Adresse
+          Dies sind: Browsertyp und -version; verwendetes Betriebssystem;
+          Referrer-URL; Hostname des zugreifenden Rechners; Uhrzeit der
+          Serveranfrage; IP-Adresse
         </p>
         <p>
           Diese Daten werden nicht mit anderen Datenquellen zusammengeführt. Die
@@ -188,8 +188,8 @@ const datenschutzSections: Section[] = [
           Die von dir im Kontaktformular eingegebenen Daten verbleiben bei uns,
           bis du uns zur Löschung aufforderst, deine Einwilligung zur
           Speicherung widerrufst oder der Zweck für die Datenspeicherung
-          entfällt. Zwingende gesetzliche Bestimmungen — insbesondere
-          Aufbewahrungsfristen — bleiben unberührt.
+          entfällt. Zwingende gesetzliche Bestimmungen, insbesondere
+          Aufbewahrungsfristen, bleiben unberührt.
         </p>
       </>
     ),
@@ -206,7 +206,7 @@ const datenschutzSections: Section[] = [
         </p>
         <p>
           Sämtliche eingesetzten Schriften und Ressourcen werden{" "}
-          <strong>lokal ausgeliefert</strong> — es erfolgen keine Anfragen an
+          <strong>lokal ausgeliefert</strong>, es erfolgen keine Anfragen an
           externe CDNs oder Font-Dienste.
         </p>
       </>
@@ -221,11 +221,11 @@ const datenschutzSections: Section[] = [
           personenbezogenen Daten:
         </p>
         <p>
-          <strong>Auskunft</strong> (Art. 15 DSGVO) ·{" "}
-          <strong>Berichtigung</strong> (Art. 16 DSGVO) ·{" "}
-          <strong>Löschung</strong> (Art. 17 DSGVO) ·{" "}
-          <strong>Einschränkung der Verarbeitung</strong> (Art. 18 DSGVO) ·{" "}
-          <strong>Datenübertragbarkeit</strong> (Art. 20 DSGVO) ·{" "}
+          <strong>Auskunft</strong> (Art. 15 DSGVO);{" "}
+          <strong>Berichtigung</strong> (Art. 16 DSGVO);{" "}
+          <strong>Löschung</strong> (Art. 17 DSGVO);{" "}
+          <strong>Einschränkung der Verarbeitung</strong> (Art. 18 DSGVO);{" "}
+          <strong>Datenübertragbarkeit</strong> (Art. 20 DSGVO);{" "}
           <strong>Widerspruch</strong> (Art. 21 DSGVO)
         </p>
         <p>

@@ -5,6 +5,7 @@ services:
     container_name: primaflow-website
     restart: unless-stopped
     environment:
+      - N8N_CONTACT_ENABLED=${N8N_CONTACT_ENABLED:-false}
       - N8N_WEBHOOK_URL=${N8N_WEBHOOK_URL}
       - N8N_WEBHOOK_SECRET=${N8N_WEBHOOK_SECRET}
     networks:

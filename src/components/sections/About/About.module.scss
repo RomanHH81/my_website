@@ -1,145 +1,216 @@
-@use "../../../../styles/settings" as s;
-@use "../../../../styles/mixins" as m;
-
-.about {
-  // Section padding is handled by the Section component
-}
-
-.aboutCard {
-  width: 100%;
+.layout {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  column-gap: var(--space-2xl);
+  row-gap: var(--space-xl);
+  align-items: start;
 }
 
 .text {
-  .p {
-    line-height: s.$lh-relaxed;
-    
-    strong {
-      color: s.$text;
-      font-weight: s.$fw-semibold;
+  grid-column: 1 / span 6;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-lg);
+  min-width: 0;
+}
+
+.p {
+  font-size: var(--text-lead);
+  line-height: 1.5;
+  max-width: 52ch;
+  color: var(--color-ink-2);
+
+  strong {
+    color: var(--color-ink);
+    font-weight: 600;
+  }
+}
+
+.available {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-xs);
+  align-self: flex-start;
+  padding: 6px 14px;
+  border-radius: var(--radius-pill);
+  background: var(--color-accent-soft);
+  color: var(--color-accent-soft-ink);
+  font-weight: 600;
+  font-size: var(--text-sm);
+}
+
+.dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--color-success);
+}
+
+.side {
+  grid-column: 7 / span 6;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-md);
+  min-width: 0;
+  padding: var(--space-xl);
+  border: var(--rule-hair) solid var(--color-rule);
+  border-radius: calc(var(--radius-xl) + 4px);
+  background: var(--color-paper-2);
+}
+
+.portrait {
+  margin: 0 0 var(--space-md);
+
+  img {
+    width: 100%;
+    height: auto;
+    background: oklch(86% 0.07 70);
+    clip-path: polygon(0 0, 100% 0, 100% 82%, 62% 82%, 62% 100%, 0 100%);
+  }
+
+  figcaption {
+    margin-top: var(--space-xs);
+    font-size: var(--text-sm);
+    color: var(--color-muted);
+  }
+}
+
+[data-mode="dark"] .portrait img {
+  background: oklch(40% 0.08 258);
+}
+
+.values,
+.stack {
+  list-style: none;
+}
+
+.values {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-sm);
+
+  li {
+    display: flex;
+    align-items: center;
+    gap: var(--space-sm);
+    padding: var(--space-sm) var(--space-md);
+    border-radius: 16px;
+    background: var(--color-paper);
+    font-weight: 600;
+
+    &::before {
+      content: "";
+      flex-shrink: 0;
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: var(--color-accent);
     }
   }
 }
 
-.stackList {
+.sideTitle {
+  font-size: var(--text-lg);
+}
+
+.stackWrap {
+  grid-column: 1 / -1;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-md);
+  margin-top: var(--space-xl);
+  min-width: 0;
+}
+
+.stackTitle {
+  font-size: var(--text-2xl);
+}
+
+.groups {
   display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 0.75rem;
-  margin-top: 2.5rem;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: var(--space-md);
   list-style: none;
-  padding: 0;
-
-  @include m.respond-to(md) {
-    grid-template-columns: 1fr;
-  }
 }
 
-.stackItem {
+.group {
   display: flex;
-  align-items: center;
-  gap: 0.6rem;
-  font-family: s.$font-mono;
-  font-size: 0.72rem;
-  color: s.$muted;
-  letter-spacing: s.$ls-md;
-
-  &::before {
-    content: "▸";
-    color: s.$accent;
-    font-size: 0.6rem;
-  }
+  flex-direction: column;
+  gap: var(--space-sm);
+  min-width: 0;
+  padding: var(--space-lg);
+  border: var(--rule-hair) solid var(--color-rule);
+  border-radius: var(--radius-xl);
+  background: var(--color-paper-2);
 }
 
-.visual {
-  position: relative;
+.stackLead {
+  max-width: 56ch;
+  color: var(--color-ink-2);
 }
 
-.terminal {
-  background: s.$terminal-bg;
-  border: 1px solid s.$border;
-  font-family: s.$font-mono;
-  font-size: 0.78rem;
-  overflow: hidden;
-  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
+.icon {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border: var(--rule-hair) solid var(--color-rule);
+  border-radius: 12px;
+  background: var(--color-paper);
+  color: var(--color-accent);
 }
 
-.terminalBar {
-  background: s.$border;
-  padding: 0.6rem 1rem;
+.groupTitle {
+  margin-top: var(--space-xs);
+  font-size: var(--text-lg);
+}
+
+.groupSub {
+  color: var(--color-muted);
+  font-size: var(--text-sm);
+}
+
+.count {
+  margin-top: auto;
+  padding-top: var(--space-sm);
+  border-top: var(--rule-hair) solid var(--color-rule);
+  color: var(--color-muted);
+  font-size: var(--text-xs);
+}
+
+.stack {
   display: flex;
-  align-items: center;
-  gap: 0.5rem;
-}
+  flex-wrap: wrap;
+  gap: var(--space-xs);
 
-.dot {
-  width: 10px;
-  height: 10px;
-  border-radius: 50%;
-}
-
-.dotRed {
-  background: s.$dot-red;
-}
-.dotYellow {
-  background: s.$dot-yellow;
-}
-.dotGreen {
-  background: s.$dot-green;
-}
-
-.terminalTitle {
-  font-size: 0.65rem;
-  color: s.$muted;
-  letter-spacing: s.$ls-lg;
-  margin-left: auto;
-  margin-right: auto;
-}
-
-.terminalBody {
-  padding: 1.5rem;
-  line-height: 2;
-  color: #e8e8f0; // Keep terminal text light
-}
-
-.tPrompt {
-  color: s.$accent;
-}
-.tCmd {
-  color: s.$white;
-}
-.tOutput {
-  color: #b0b0c5;
-}
-.tHighlight {
-  color: s.$accent2;
-}
-.tSuccess {
-  color: s.$accent;
-}
-
-.cursorBlink {
-  display: inline-block;
-  width: 8px;
-  height: 1.1em;
-  background: s.$accent;
-  vertical-align: text-bottom;
-  animation: blink 1s step-end infinite;
-}
-
-@keyframes blink {
-  50% {
-    opacity: 0;
+  li {
+    padding: 6px 14px;
+    border: var(--rule-hair) solid var(--color-rule);
+    border-radius: 10px;
+    background: var(--color-paper);
+    color: var(--color-ink-2);
+    font-size: var(--text-sm);
   }
 }
 
-.reveal {
-  opacity: 0;
-  transform: translateY(30px);
-  transition:
-    opacity 0.8s ease,
-    transform 0.8s ease;
+@media (max-width: 60rem) {
+  .layout {
+    grid-template-columns: minmax(0, 1fr);
+  }
 
-  &:global(.visible) {
-    opacity: 1;
-    transform: translateY(0);
+  .text,
+  .side {
+    grid-column: 1 / -1;
+  }
+
+  .side {
+    padding: var(--space-lg);
   }
 }
+
+.identity { padding-bottom: 24px; border-bottom: 1px solid var(--color-rule); display: grid; gap: 20px; }
+.monogram { font-size: clamp(5rem, 12vw, 10rem); line-height: 1; letter-spacing: -.08em; font-weight: 700; color: var(--color-accent); }
+.identity > p { font-weight: 600; }
+.identity p span, .note { font-size: var(--text-sm); color: var(--color-muted); }
+.identity .note { font-weight: 400; }
+.values, .stack, .groups { padding-left: 0; margin: 0; }

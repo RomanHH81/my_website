@@ -26,7 +26,6 @@ export default function MainLayout({
 
   return (
     <>
-      <div className="gridBg" aria-hidden="true" />
       <a href="#main" className="skipLink">
         Zum Inhalt springen
       </a>

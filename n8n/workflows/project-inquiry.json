@@ -1,0 +1,140 @@
+{
+  "name": "Primaflow · Projektanfrage aus Website-Assistent",
+  "active": false,
+  "settings": {
+    "executionOrder": "v1",
+    "saveDataSuccessExecution": "none",
+    "saveDataErrorExecution": "none"
+  },
+  "nodes": [
+    {
+      "id": "inquiry-webhook",
+      "name": "Projektanfrage empfangen",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2,
+      "position": [
+        0,
+        0
+      ],
+      "webhookId": "primaflow-project-inquiry",
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "primaflow-project-inquiry",
+        "authentication": "headerAuth",
+        "responseMode": "responseNode",
+        "options": {}
+      }
+    },
+    {
+      "id": "prepare",
+      "name": "Anfrage vorbereiten",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        240,
+        0
+      ],
+      "parameters": {
+        "jsCode": "const body = $input.first().json.body;\nconst topics = ['web', 'automation', 'infra', 'design', 'other'];\nif (!body || typeof body.name !== 'string' || body.name.trim().length < 2 || body.name.length > 120 || typeof body.email !== 'string' || body.email.length > 254 || !/^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$/.test(body.email) || !topics.includes(body.interest) || typeof body.message !== 'string' || body.message.trim().length < 5 || body.message.length > 6000) throw new Error('Invalid inquiry');\nreturn [{json: {name: body.name.trim(), email: body.email.trim(), interest: body.interest, message: body.message.trim(), source: 'primaflow.de', submittedAt: new Date().toISOString()}}];"
+      }
+    },
+    {
+      "id": "store",
+      "name": "Anfrage speichern",
+      "type": "n8n-nodes-base.postgres",
+      "typeVersion": 2.6,
+      "position": [
+        480,
+        0
+      ],
+      "parameters": {
+        "operation": "executeQuery",
+        "query": "INSERT INTO leads (name, email, interest, message, source, submitted_at) VALUES ($1, $2, $3, $4, $5, $6) RETURNING id;",
+        "options": {
+          "queryReplacement": "={{ [$json.name, $json.email, $json.interest, $json.message, $json.source, $json.submittedAt] }}"
+        }
+      }
+    },
+    {
+      "id": "respond",
+      "name": "Speicherung bestaetigen",
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.4,
+      "position": [
+        720,
+        0
+      ],
+      "parameters": {
+        "respondWith": "json",
+        "responseBody": "{\"accepted\": true}",
+        "options": {
+          "responseCode": 200
+        }
+      }
+    },
+    {
+      "id": "notify",
+      "name": "Roman benachrichtigen",
+      "type": "n8n-nodes-base.emailSend",
+      "typeVersion": 2.1,
+      "position": [
+        960,
+        0
+      ],
+      "parameters": {
+        "fromEmail": "noreply@primaflow.de",
+        "toEmail": "info@primaflow.de",
+        "subject": "Neue Projektanfrage ueber primaflow.de",
+        "emailFormat": "text",
+        "text": "={{ 'Thema: ' + $('Anfrage vorbereiten').first().json.interest + '\\nName: ' + $('Anfrage vorbereiten').first().json.name + '\\nE-Mail: ' + $('Anfrage vorbereiten').first().json.email + '\\n\\n' + $('Anfrage vorbereiten').first().json.message }}",
+        "options": {}
+      }
+    }
+  ],
+  "connections": {
+    "Projektanfrage empfangen": {
+      "main": [
+        [
+          {
+            "node": "Anfrage vorbereiten",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Anfrage vorbereiten": {
+      "main": [
+        [
+          {
+            "node": "Anfrage speichern",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Anfrage speichern": {
+      "main": [
+        [
+          {
+            "node": "Speicherung bestaetigen",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Speicherung bestaetigen": {
+      "main": [
+        [
+          {
+            "node": "Roman benachrichtigen",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  }
+}

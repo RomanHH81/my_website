@@ -7,6 +7,8 @@ type Project = {
   title: string;
   desc: string;
   url: string;
+  stand?: string;
+  tech?: string[];
   isPlaceholder?: boolean;
 };
 
@@ -14,41 +16,59 @@ const allProjects: Project[] = [
   {
     id: "01",
     title: "PV Rechner",
-    desc: "Komplexer Rechner für PV-Anlagen: Visualisierung von Amortisation, Eigenverbrauch und CO2-Ersparnis.",
+    desc: "Rechner für Photovoltaik-Anlagen: Anlage, Verbrauch, Speicher, Wärmepumpe und Investition einstellen und Erzeugung, Cashflow und Amortisation als Diagramme sehen.",
     url: "https://pv-rechner.primaflow.de/dashboard",
+    stand: "Live-Demo. Das Rechenmodell arbeitet mit Beispielannahmen und ersetzt keine Anlagenplanung.",
+    tech: ["Next.js", "TypeScript", "Tailwind CSS", "Radix UI", "Recharts", "Zustand", "Docker"],
   },
   {
     id: "02",
     title: "Freizeit-Portal",
-    desc: "Plattform zur Planung und Organisation von Freizeitaktivitäten.",
+    desc: "Finder für Ausflüge und Freizeit: Outdoor-Orte über Google Places, Indoor-Aktivitäten aus eigener Datenbank, Wetter, Nutzerkonten mit Favoriten, Deutsch und Englisch.",
     url: "https://freizeit-app-sigma.vercel.app/en",
+    stand: "Läuft als Demo. Die Weiterentwicklung ruht vorerst.",
+    tech: ["Next.js", "TypeScript", "SCSS", "Supabase", "Google Places", "Open-Meteo", "next-intl"],
   },
   {
     id: "03",
     title: "Immobilien-Portfolio",
-    desc: "Übersichtliche Plattform zur Präsentation und Verwaltung von Immobilienobjekten.",
+    desc: "Makler-Seite mit Exposés, Filter nach Kauf oder Miete, Ort, Preis, Fläche und Zimmern, Detailansicht als Dialog und Beratungsanfrage. Zweisprachig, hell und dunkel.",
     url: "https://immobilien-portfolio.vercel.app/de",
+    stand: "Öffentliche Seite mit Beispieldaten. Admin-Bereich sowie Anbindung an Datenbank und n8n sind erst als Gerüst vorhanden.",
+    tech: ["Next.js", "TypeScript", "SCSS", "Radix UI", "Supabase", "next-intl", "n8n"],
   },
   {
     id: "04",
     title: "Handwerker-Website",
-    desc: "Moderne Website-Lösung für Handwerksbetriebe: Leistungen, Referenzen und Kontaktanfragen auf einen Blick.",
+    desc: "Website, Backoffice und Kundenportal für Handwerksbetriebe: von der Anfrage über Angebot und Auftrag bis zur Rechnung.",
     url: "https://handwerk.primaflow.de/showcase",
   },
   {
     id: "05",
     title: "MietFuchs",
-    desc: "Interaktive Verleih-Demo mit Mietfinder, Verfügbarkeitsprüfung und Mietanfragen. Inhalte und Anfragen werden zentral im CMS verwaltet.",
+    desc: "Verleih-Demo mit Mietfinder, Verfügbarkeitsprüfung und Mietanfragen. Der Betreiber bestätigt Anfragen im CMS, der Zeitraum wird dann automatisch belegt.",
     url: "https://mietfuchs.primaflow.de/",
+    stand: "Demo mit Beispieldaten. Es gibt keine Online-Zahlung.",
+    tech: ["Next.js", "TypeScript", "Payload CMS", "PostgreSQL", "SCSS", "n8n", "Docker"],
   },
   {
     id: "06",
     title: "Strandgut",
-    desc: "Eine Direktbuchungs-Demo für Ferienunterkünfte an der Ostsee mit Verfügbarkeitsprüfung und Demo-Kasse.",
+    desc: "Direktbuchung für Ferienunterkünfte an der Ostsee: Kalender mit sofortigem Preis, 30 Minuten Reservierung, Zahlung per Stripe und Buchung per Link verwalten.",
     url: "https://strandgut.primaflow.de/",
+    stand: "Demo mit erfundenen Unterkünften und KI-Bildern. Die Zahlung läuft nur im Testmodus.",
+    tech: ["Next.js", "TypeScript", "Payload CMS", "PostgreSQL", "Stripe", "n8n", "Vitest"],
   },
   {
     id: "07",
+    title: "Südhang Solar",
+    desc: "Website eines fiktiven PV-Betriebs: 3D-Einstieg, Schnellcheck und PV-Rechner mit PVGIS-Ertragsdaten, PDF-Bericht und Anfrage. Der Betrieb pflegt alles im CMS.",
+    url: "https://suedhang.primaflow.de/",
+    stand: "Live-Demo mit fiktivem Betrieb. Für echten Einsatz fehlen reale Inhalte und eine produktive Mail-Zustellung.",
+    tech: ["Next.js", "TypeScript", "Payload CMS", "PostgreSQL", "Three.js", "pdf-lib", "SCSS"],
+  },
+  {
+    id: "08",
     title: "Dein Projekt hier?",
     desc: "Ich freue mich darauf, gemeinsam mit dir die nächste digitale Lösung zu entwickeln. Lass uns sprechen!",
     url: "#",
@@ -56,35 +76,14 @@ const allProjects: Project[] = [
   },
 ];
 
-async function isOnline(url: string): Promise<boolean> {
-  try {
-    const res = await fetch(url, {
-      method: "HEAD",
-      next: { revalidate: 3600 },
-      signal: AbortSignal.timeout(5000),
-    });
-    return res.status !== 404;
-  } catch {
-    return false;
-  }
-}
-
-export default async function Portfolio() {
-  const checked = await Promise.all(
-    allProjects.map(async (project) => {
-      if (project.isPlaceholder) return project;
-      const online = await isOnline(project.url);
-      return online ? project : null;
-    }),
-  );
-
-  const visibleProjects = checked.filter((p): p is Project => p !== null);
+export default function Portfolio() {
+  // Project visibility is editorial; a transient demo outage must not remove a case.
+  const visibleProjects = allProjects;
 
   return (
     <Section
       id="portfolio"
-      label="Projekte"
-      title="Portfolio"
+      title="Drei Projekte. Drei konkrete Aufgaben."
       className={styles.portfolio}
     >
       <PortfolioGrid projects={visibleProjects} />

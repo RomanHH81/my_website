@@ -1,144 +1,166 @@
-"use client";
-
-import { useEffect, useRef } from "react";
 import Section from "@/components/layout/Section/Section";
-import { Card, Text, Flex, Grid, Box } from "@radix-ui/themes";
 import styles from "./About.module.scss";
 
-const stackItems = [
-  "n8n Automatisierung",
-  "Nextcloud / CalDAV",
-  "Proxmox / Linux",
-  "NocoDB / REST APIs",
-  "HTML · CSS · JS",
-  "Tailscale VPN",
-  "Home Assistant",
-  "Lokale KI-Modelle",
-  "Canva Design",
-  "DaVinci Resolve",
+type IconName = "code" | "flow" | "server" | "spark";
+
+const stackGroups: { title: string; sub: string; icon: IconName; items: string[] }[] = [
+  {
+    title: "Web und Apps",
+    sub: "Websites und Apps, die schnell laden und sich leicht pflegen lassen",
+    icon: "code",
+    items: ["Next.js", "React", "TypeScript", "SCSS", "Payload CMS", "PostgreSQL", "React Native / Expo"],
+  },
+  {
+    title: "Automatisierung",
+    sub: "Aus wiederkehrender Arbeit wird ein fester Ablauf",
+    icon: "flow",
+    items: ["n8n", "Webhooks", "REST-APIs", "NocoDB", "CalDAV", "Telegram", "E-Mail-Versand", "Home Assistant"],
+  },
+  {
+    title: "Server und Hosting",
+    sub: "Deine Systeme laufen auf deiner Infrastruktur",
+    icon: "server",
+    items: ["Proxmox", "Docker", "Traefik", "Tailscale VPN", "Linux", "Nextcloud", "Backups"],
+  },
+  {
+    title: "KI",
+    sub: "Hilfreich, nachvollziehbar und mit deinen Daten",
+    icon: "spark",
+    items: ["Lokale KI-Modelle", "KI-Bildanalyse", "Anfrage-Assistenten"],
+  },
+];
+
+function Icon({ name }: { name: IconName }) {
+  const common = {
+    width: 20,
+    height: 20,
+    viewBox: "0 0 24 24",
+    fill: "none",
+    stroke: "currentColor",
+    strokeWidth: 1.8,
+    strokeLinecap: "round" as const,
+    strokeLinejoin: "round" as const,
+    "aria-hidden": true,
+  };
+  switch (name) {
+    case "code":
+      return (
+        <svg {...common}>
+          <path d="m8 8-4 4 4 4M16 8l4 4-4 4M14 5l-4 14" />
+        </svg>
+      );
+    case "flow":
+      return (
+        <svg {...common}>
+          <circle cx="6" cy="6" r="2.5" />
+          <circle cx="18" cy="18" r="2.5" />
+          <path d="M6 8.5v3a3 3 0 0 0 3 3h6.5" />
+        </svg>
+      );
+    case "server":
+      return (
+        <svg {...common}>
+          <rect x="4" y="4" width="16" height="6" rx="2" />
+          <rect x="4" y="14" width="16" height="6" rx="2" />
+          <path d="M8 7h.01M8 17h.01" />
+        </svg>
+      );
+    default:
+      return (
+        <svg {...common}>
+          <path d="M12 3v4M12 17v4M3 12h4M17 12h4M6 6l2.5 2.5M15.5 15.5 18 18M18 6l-2.5 2.5M8.5 15.5 6 18" />
+        </svg>
+      );
+  }
+}
+
+const values = [
+  "Datenwege vorab klären",
+  "Eigene Infrastruktur bewusst einsetzen",
+  "Lösungen, die im Alltag laufen",
+  "Saubere Dokumentation, damit du alles nachvollziehen kannst",
+  "Ehrliche Beratung ohne Verkaufsdruck",
 ];
 
 export default function About() {
-  const sectionRef = useRef<HTMLDivElement>(null);
-
-  useEffect(() => {
-    const observer = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((e) => {
-          if (e.isIntersecting) e.target.classList.add("visible");
-        });
-      },
-      { threshold: 0.12 },
-    );
-
-    const reveals = sectionRef.current?.querySelectorAll(".reveal") ?? [];
-    reveals.forEach((el) => observer.observe(el));
-
-    return () => observer.disconnect();
-  }, []);
-
   return (
-    <Section
-      id="about"
-      label="Wer ich bin"
-      title="Hinter den Kulissen"
-      className={styles.about}
-    >
-      <Card size="4" variant="surface" className={styles.aboutCard}>
-        <Grid columns={{ initial: "1", md: "2" }} gap="6" ref={sectionRef}>
-          <div className={`${styles.text} reveal`}>
-            <Text as="p" size="3" mb="4" color="gray" className={styles.p}>
-              Ich bin Roman — Freelancer aus Norddeutschland, der sich auf die{" "}
-              <strong>
-                Schnittstelle zwischen Automatisierung, Web und digitaler
-                Infrastruktur
-              </strong>{" "}
-              spezialisiert hat.
-            </Text>
-            <Text as="p" size="3" mb="4" color="gray" className={styles.p}>
-              Was mich antreibt: Lösungen bauen, die tatsächlich funktionieren.
-              Nicht nur technisch sauber, sondern auch{" "}
-              <strong>DSGVO-konform, wartbar und zukunftssicher</strong>. Daten
-              bleiben auf deinen Servern — nicht bei irgendwelchen Drittanbietern.
-            </Text>
-            <Text as="p" size="3" mb="4" color="gray" className={styles.p}>
-              Neben der Technik bringe ich auch ein Gespür für Gestaltung mit: von
-              ansprechenden Grafiken bis zu geschnittenen Videos für deine
-              digitale Präsenz.
-            </Text>
+    <Section id="about" title="Ich will verstehen, wie es funktioniert." className={styles.about}>
+      <div className={styles.layout}>
+        <div className={styles.text}>
+          <p className={styles.p}>
+            Ich bin Roman und wohne im östlichen Randgebiet von Hamburg.
+            Ich habe über 20 Jahre in ganz unterschiedlichen Branchen
+            gearbeitet und bringe praktische IT-Erfahrung mit. Mein
+            Frontend-Wissen habe ich mir selbst beigebracht.
+          </p>
+          <p className={styles.p}>
+            Mein Schwerpunkt ist die{" "}
+            <strong>
+              Schnittstelle zwischen Automatisierung, Web und digitaler
+              Infrastruktur
+            </strong>
+            . Mir ist wichtig, dass Lösungen nicht nur sauber gebaut sind,
+            sondern im Alltag helfen. Dazu gehören verständliche Abläufe,
+            eine wartbare Umsetzung und ein bewusster Umgang mit Daten.
+            Ob ein Dienst auf dem eigenen Server oder bei einem Anbieter läuft,
+            ist eine Entscheidung, die ich transparent machen möchte.
+          </p>
+          <p className={styles.p}>
+            Was ich dir anbiete, betreibe ich zuerst selbst: eigene Server mit
+            Proxmox, Nextcloud und n8n sowie ein Smart Home mit Home Assistant.
+            Wenn ich etwas wirklich
+            verstehen will, baue ich es selbst. Die Montage meiner
+            Photovoltaikanlage zum Beispiel übernehme ich selbst.
+          </p>
+          <p className={styles.p}>
+            Auch Grafiken und Videoschnitt gehören zu meinen Projekten.
+            Ich gestalte einfache Grafiken und schneide kurze Videos,
+            etwa um eine Anwendung zu zeigen oder einen Ablauf zu erklären.
+          </p>
+          <p className={styles.available}>
+            <span className={styles.dot} aria-hidden="true" />
+            Meine Projekte entwickeln sich weiter
+          </p>
+        </div>
 
-            <ul className={styles.stackList} aria-label="Technologie-Stack">
-              {stackItems.map((item) => (
-                <li key={item} className={styles.stackItem}>
-                  {item}
-                </li>
-              ))}
-            </ul>
+        <div className={styles.side}>
+          <div className={styles.identity}>
+            <span className={styles.monogram} aria-hidden="true">R.</span>
+            <p>Roman<br /><span>Escheburg bei Hamburg</span></p>
+            <p className={styles.note}>Eigene Server. Ein vernetztes Zuhause. Und meistens schon die nächste Idee.</p>
           </div>
+          <h3 className={styles.sideTitle}>Worauf du dich verlassen kannst</h3>
+          <ul className={styles.values}>
+            {values.map((v) => (
+              <li key={v}>{v}</li>
+            ))}
+          </ul>
+        </div>
 
-          <div
-            className={`${styles.visual} reveal`}
-            style={{ transitionDelay: "0.15s" }}
-            aria-hidden="true"
-          >
-            <div className={styles.terminal}>
-              <div className={styles.terminalBar}>
-                <div className={`${styles.dot} ${styles.dotRed}`} />
-                <div className={`${styles.dot} ${styles.dotYellow}`} />
-                <div className={`${styles.dot} ${styles.dotGreen}`} />
-                <div className={styles.terminalTitle}>roman@workstation:~</div>
-              </div>
-              <div className={styles.terminalBody}>
-                <div>
-                  <span className={styles.tPrompt}>roman@ws:~$</span>{" "}
-                  <span className={styles.tCmd}>whoami</span>
-                </div>
-                <div className={styles.tOutput}>
-                  Freelancer · Automatisierer · Webentwickler
-                </div>
-                <br />
-                <div>
-                  <span className={styles.tPrompt}>roman@ws:~$</span>{" "}
-                  <span className={styles.tCmd}>cat skills.txt</span>
-                </div>
-                <div className={styles.tHighlight}>
-                  → Workflow Automation (n8n, Webhooks)
-                </div>
-                <div className={styles.tHighlight}>
-                  → Web Development (HTML, CSS, JS)
-                </div>
-                <div className={styles.tHighlight}>
-                  → Self-hosted Infrastructure
-                </div>
-                <div className={styles.tHighlight}>
-                  → KI-Integration &amp; Smart Home
-                </div>
-                <br />
-                <div>
-                  <span className={styles.tPrompt}>roman@ws:~$</span>{" "}
-                  <span className={styles.tCmd}>cat values.txt</span>
-                </div>
-                <div className={styles.tSuccess}>✓ DSGVO-konform by design</div>
-                <div className={styles.tSuccess}>✓ Daten auf deinen Servern</div>
-                <div className={styles.tSuccess}>
-                  ✓ Lösungen, die tatsächlich laufen
-                </div>
-                <br />
-                <div>
-                  <span className={styles.tPrompt}>roman@ws:~$</span>{" "}
-                  <span className={styles.tCmd}>status</span>
-                </div>
-                <div className={styles.tSuccess}>
-                  ● Verfügbar für neue Projekte
-                </div>
-                <div>
-                  <span className={styles.cursorBlink} />
-                </div>
-              </div>
-            </div>
-          </div>
-        </Grid>
-      </Card>
+        <div className={styles.stackWrap}>
+          <h3 className={styles.stackTitle}>Womit ich arbeite</h3>
+          <p className={styles.stackLead}>
+            Werkzeuge, die ich in meinen eigenen Projekten und Demos einsetze.
+          </p>
+          <ul className={styles.groups}>
+            {stackGroups.map(({ title, sub, icon, items }) => (
+              <li key={title} className={styles.group}>
+                <span className={styles.icon}>
+                  <Icon name={icon} />
+                </span>
+                <h4 className={styles.groupTitle}>{title}</h4>
+                <p className={styles.groupSub}>{sub}</p>
+                <ul className={styles.stack}>
+                  {items.map((item) => (
+                    <li key={item}>{item}</li>
+                  ))}
+                </ul>
+                <p className={styles.count}>{items.length} Werkzeuge</p>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </div>
     </Section>
   );
 }

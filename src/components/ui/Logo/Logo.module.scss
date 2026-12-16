@@ -1,0 +1,50 @@
+.logo {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  color: var(--color-ink);
+}
+
+.mark {
+  display: block;
+  flex-shrink: 0;
+  width: 42px;
+  height: 42px;
+  overflow: visible;
+}
+
+.signal {
+  fill: var(--color-accent);
+  transition: transform 240ms var(--ease-out);
+}
+
+.word {
+  display: inline-flex;
+  align-items: baseline;
+  font-family: var(--font-body);
+  font-size: 30px;
+  line-height: 1;
+  letter-spacing: -.065em;
+  font-weight: 750;
+}
+
+.flow {
+  font-weight: 450;
+  letter-spacing: -.055em;
+}
+
+.logo:hover .signal,
+a:focus-visible .signal {
+  transform: translate(2px, -2px);
+}
+
+@media (max-width: 40rem) {
+  .logo { gap: 10px; }
+  .mark { width: 36px; height: 36px; }
+  .word { font-size: 26px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .signal { transition: none; }
+  .logo:hover .signal, a:focus-visible .signal { transform: none; }
+}
