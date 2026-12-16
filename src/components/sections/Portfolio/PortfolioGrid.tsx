@@ -29,7 +29,7 @@ const componentMap: Record<string, React.ReactNode> = {
   "04": <HandwerkPreview />,
   "05": <MietfuchsPreview />,
   "06": <ThemedProjectPreview title="Strandgut" domain="strandgut.primaflow.de" light={strandgutLight} dark={strandgutDark} />,
-  "07": <ThemedProjectPreview title="Südhang Solar" domain="suedhang.primaflow.de" light={suedhangLight} dark={suedhangDark} />,
+  "07": <ThemedProjectPreview title="Südhang Solar" domain="suedhang.primaflow.de/showcase" light={suedhangLight} dark={suedhangDark} />,
 };
 
 const leadRows = [

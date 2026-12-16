@@ -63,7 +63,7 @@ const allProjects: Project[] = [
     id: "07",
     title: "Südhang Solar",
     desc: "Website eines fiktiven PV-Betriebs: 3D-Einstieg, Schnellcheck und PV-Rechner mit PVGIS-Ertragsdaten, PDF-Bericht und Anfrage. Der Betrieb pflegt alles im CMS.",
-    url: "https://suedhang.primaflow.de/",
+    url: "https://suedhang.primaflow.de/showcase",
     stand: "Live-Demo mit fiktivem Betrieb. Für echten Einsatz fehlen reale Inhalte und eine produktive Mail-Zustellung.",
     tech: ["Next.js", "TypeScript", "Payload CMS", "PostgreSQL", "Three.js", "pdf-lib", "SCSS"],
   },
