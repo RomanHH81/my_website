@@ -29,8 +29,10 @@ test('brief contains the choices and limits the optional note', () => {
   assert.ok(brief.message.includes('Noch keine Website'));
   assert.ok(!brief.message.includes('X'.repeat(1501)));
 });
-test('contact rejects invalid topics, malformed email and oversized values', () => {
+test('contact accepts no topic but rejects unknown topics, malformed email and oversized values', () => {
   assert.equal(isValidContact(lead), true);
+  assert.equal(isValidContact({ ...lead, interest: '' }), true);
+  assert.equal(isValidContact({ ...lead, interest: undefined }), false);
   for (const override of [{ interest: 'arbitrary-workflow' }, { email: 'x@x\ny.z' }, { name: 'x' }, { message: 'x'.repeat(6001) }, { website: {} }]) assert.equal(isValidContact({ ...lead, ...override }), false);
 });
 test('disabled or incomplete n8n configuration makes no network call and returns unavailable', async () => {

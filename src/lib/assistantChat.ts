@@ -60,7 +60,6 @@ export function summaryReply(state: ChatState, lead = "Hier ist deine Zusammenfa
   return {
     text: lead,
     summary: summarize(template, state.answers, state.notes.join("\n")),
-    link: template?.project,
     question: "Möchtest du mit Roman in Kontakt treten?",
     chips: [{ label: "Ja, Kontakt aufnehmen", transfer: true }, { label: "Noch etwas ergänzen", write: true }],
   };

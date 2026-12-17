@@ -35,7 +35,7 @@
         0
       ],
       "parameters": {
-        "jsCode": "const body = $input.first().json.body;\nconst topics = ['web', 'automation', 'infra', 'design', 'other'];\nif (!body || typeof body.name !== 'string' || body.name.trim().length < 2 || body.name.length > 120 || typeof body.email !== 'string' || body.email.length > 254 || !/^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$/.test(body.email) || !topics.includes(body.interest) || typeof body.message !== 'string' || body.message.trim().length < 5 || body.message.length > 6000) throw new Error('Invalid inquiry');\nreturn [{json: {name: body.name.trim(), email: body.email.trim(), interest: body.interest, message: body.message.trim(), source: 'primaflow.de', submittedAt: new Date().toISOString()}}];"
+        "jsCode": "const body = $input.first().json.body;\nconst topics = ['', 'web', 'automation', 'infra', 'design', 'other'];\nif (!body || typeof body.name !== 'string' || body.name.trim().length < 2 || body.name.length > 120 || typeof body.email !== 'string' || body.email.length > 254 || !/^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$/.test(body.email) || !topics.includes(body.interest) || typeof body.message !== 'string' || body.message.trim().length < 5 || body.message.length > 6000) throw new Error('Invalid inquiry');\nreturn [{json: {name: body.name.trim(), email: body.email.trim(), interest: body.interest, message: body.message.trim(), source: 'primaflow.de', submittedAt: new Date().toISOString()}}];"
       }
     },
     {
@@ -86,7 +86,7 @@
         "toEmail": "info@primaflow.de",
         "subject": "Neue Projektanfrage ueber primaflow.de",
         "emailFormat": "text",
-        "text": "={{ 'Thema: ' + $('Anfrage vorbereiten').first().json.interest + '\\nName: ' + $('Anfrage vorbereiten').first().json.name + '\\nE-Mail: ' + $('Anfrage vorbereiten').first().json.email + '\\n\\n' + $('Anfrage vorbereiten').first().json.message }}",
+        "text": "={{ 'Thema: ' + ($('Anfrage vorbereiten').first().json.interest || 'Nicht angegeben') + '\\nName: ' + $('Anfrage vorbereiten').first().json.name + '\\nE-Mail: ' + $('Anfrage vorbereiten').first().json.email + '\\n\\n' + $('Anfrage vorbereiten').first().json.message }}",
         "options": {}
       }
     }

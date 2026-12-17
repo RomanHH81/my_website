@@ -42,7 +42,6 @@ export default function Contact() {
     const receive = (event: Event) => {
       const brief = (event as CustomEvent<Brief>).detail;
       if (!brief?.summary || !["web", "automation", "infra", "design", "other"].includes(brief.interest)) return;
-      setForm((prev) => ({ ...prev, interest: brief.interest }));
       setSummary(brief.summary);
       setStatus({ kind: "idle" });
     };
@@ -115,12 +114,25 @@ export default function Contact() {
       <div ref={sectionRef}>
         <div className={styles.contactCard}>
           {!submitted && (
-            <div className={styles.intro}>
+            <div className={`${styles.intro} ${summary ? styles.introWithBrief : ""}`}>
             <p className={`${styles.sub} reveal`}>
-              Du hast ein Projekt, ein Problem oder eine Idee? Schreib mir, ich
-              melde mich in der Regel innerhalb von 24 Stunden.
+              Du hast ein Projekt, ein Problem oder eine Idee? Schreib mir.
+              Ich melde mich persönlich bei dir.
             </p>
             <ContactChannels />
+            {summary && (
+              <div id="chat-summary" className={styles.brief} role="status">
+                <div className={styles.briefHead}>
+                  <span>✦ Aus deinem Chat</span>
+                  <button type="button" onClick={() => setSummary(null)} disabled={submitting}>Entfernen</button>
+                </div>
+                <strong>{summary.title}</strong>
+                <p>{summary.goal}</p>
+                {summary.points.length > 0 && <dl>{summary.points.map((point) => <div key={point.label}><dt>{point.label}</dt><dd>{point.value}</dd></div>)}</dl>}
+                {summary.open.length > 0 && <p className={styles.briefOpen}>Noch offen: {summary.open.join(", ")}</p>}
+                {summary.note && <blockquote>{summary.note}</blockquote>}
+              </div>
+            )}
             </div>
           )}
 
@@ -136,19 +148,6 @@ export default function Contact() {
             </div>
           ) : (
             <form id="contact-form" className={`${styles.form} reveal`} onSubmit={handleSubmit} noValidate>
-              {summary && (
-                <div className={styles.brief} role="status">
-                  <div className={styles.briefHead}>
-                    <span>✦ Aus deinem Chat</span>
-                    <button type="button" onClick={() => setSummary(null)} disabled={submitting}>Entfernen</button>
-                  </div>
-                  <strong>{summary.title}</strong>
-                  <p>{summary.goal}</p>
-                  {summary.points.length > 0 && <dl>{summary.points.map((point) => <div key={point.label}><dt>{point.label}</dt><dd>{point.value}</dd></div>)}</dl>}
-                  {summary.open.length > 0 && <p className={styles.briefOpen}>Noch offen: {summary.open.join(", ")}</p>}
-                  {summary.note && <blockquote>{summary.note}</blockquote>}
-                </div>
-              )}
               {/* Honeypot: fuer Menschen unsichtbar (off-screen, nicht display:none,
                   damit simple Bot-Checks es trotzdem ausfuellen), fuer Screenreader
                   per aria-hidden ausgeblendet. */}
@@ -194,15 +193,16 @@ export default function Contact() {
               </Grid>
 
               <Flex direction="column" gap="1" mb="4">
-                <Text size="2" weight="bold" className={styles.label}>Ich interessiere mich für …</Text>
+                <Text size="2" weight="bold" className={styles.label}>Ich interessiere mich für … (optional)</Text>
                 <Select.Root
                   size="3"
                   value={form.interest}
-                  onValueChange={(v) => update("interest", v)}
+                  onValueChange={(v) => update("interest", v === "none" ? "" : v)}
                   disabled={submitting}
                 >
-                  <Select.Trigger placeholder="Bitte wählen" />
+                  <Select.Trigger aria-label="Interesse (optional)" placeholder="Keine Angabe" />
                   <Select.Content>
+                    <Select.Item value="none">Keine Angabe</Select.Item>
                     <Select.Item value="automation">Workflow-Automatisierung</Select.Item>
                     <Select.Item value="web">Web-Entwicklung</Select.Item>
                     <Select.Item value="design">Content & Design</Select.Item>

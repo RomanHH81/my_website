@@ -18,5 +18,5 @@ html .radix-themes { --default-font-family: var(--font-body); --color-background
 
 /* Pointer light on card edges, see CardLight.tsx. */
 [data-glow] { position: relative; }
-[data-glow]::after { content: ""; position: absolute; inset: 0; z-index: 2; padding: 2px; border-radius: inherit; pointer-events: none; opacity: 0; background: radial-gradient(280px circle at var(--light-x, 0) var(--light-y, 0), var(--color-accent), transparent 70%); -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite: xor; mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0); transition: opacity 300ms var(--ease-out); }
-[data-glow][data-lit]::after { opacity: 1; }
+[data-glow]::after { content: ""; position: absolute; inset: 0; z-index: 2; padding: 2px; border-radius: inherit; pointer-events: none; opacity: 0; background: radial-gradient(280px circle at var(--light-x, 0) var(--light-y, 0), var(--color-accent), transparent 70%); -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite: xor; mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0); }
+[data-glow][data-lit]::after { opacity: 1; transition: opacity 180ms var(--ease-out); }

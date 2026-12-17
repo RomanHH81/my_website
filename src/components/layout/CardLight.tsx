@@ -4,7 +4,7 @@ import { useEffect } from "react";
 
 const RADIUS = 280;
 
-/** One light source for all [data-glow] cards: the edge nearest to the pointer lights up. */
+/** Exactly one nearby card receives the light, even when the pointer is in a gap. */
 export default function CardLight() {
   useEffect(() => {
     if (!window.matchMedia("(hover: hover) and (pointer: fine)").matches) return;
@@ -16,15 +16,24 @@ export default function CardLight() {
       frame = 0;
       const cards = Array.from(document.querySelectorAll<HTMLElement>("[data-glow]"));
       const boxes = cards.map((card) => card.getBoundingClientRect());
-      cards.forEach((card, index) => {
-        const box = boxes[index];
+      let closest = -1;
+      let closestDistance = RADIUS;
+      boxes.forEach((box, index) => {
         const dx = Math.max(box.left - x, 0, x - box.right);
         const dy = Math.max(box.top - y, 0, y - box.bottom);
-        const lit = Math.hypot(dx, dy) < RADIUS;
+        const distance = Math.hypot(dx, dy);
+        if (distance < closestDistance) {
+          closest = index;
+          closestDistance = distance;
+        }
+      });
+      cards.forEach((card, index) => {
+        const lit = index === closest;
         card.toggleAttribute("data-lit", lit);
-        if (!lit) return;
-        card.style.setProperty("--light-x", `${x - box.left}px`);
-        card.style.setProperty("--light-y", `${y - box.top}px`);
+        if (lit) {
+          card.style.setProperty("--light-x", `${x - boxes[index].left}px`);
+          card.style.setProperty("--light-y", `${y - boxes[index].top}px`);
+        }
       });
     };
     const schedule = () => { if (!frame) frame = requestAnimationFrame(paint); };

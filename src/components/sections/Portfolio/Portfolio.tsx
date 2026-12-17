@@ -87,7 +87,7 @@ export default async function Portfolio() {
   return (
     <Section
       id="portfolio"
-      title="Selbst gebaut. Klick dich durch."
+      title="Projekte zum Ausprobieren."
       className={styles.portfolio}
     >
       {visibleProjects.length > 0 ? <PortfolioGrid projects={visibleProjects} /> : <p>Zurzeit sind keine Live-Demos erreichbar. Schau gern später noch einmal vorbei.</p>}

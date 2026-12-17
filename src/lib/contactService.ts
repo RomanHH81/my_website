@@ -4,7 +4,7 @@ export function isValidContact(value: unknown): value is ContactPayload {
   const v = value as Record<string, unknown>;
   return typeof v.name === "string" && v.name.trim().length >= 2 && v.name.length <= 120
     && typeof v.email === "string" && v.email.length <= 254 && /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v.email)
-    && typeof v.interest === "string" && ["web", "automation", "design", "infra", "other"].includes(v.interest)
+    && typeof v.interest === "string" && ["", "web", "automation", "design", "infra", "other"].includes(v.interest)
     && typeof v.message === "string" && v.message.trim().length >= 5 && v.message.length <= 6000
     && (v.website === undefined || (typeof v.website === "string" && v.website.length <= 200));
 }

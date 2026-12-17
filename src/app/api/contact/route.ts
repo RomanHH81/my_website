@@ -38,7 +38,7 @@ export async function POST(request: Request) {
   } finally { reader.releaseLock(); }
 
   if (!isValidContact(body)) {
-    return NextResponse.json({ error: "Bitte prüfe Name, E-Mail, Thema und Nachricht (maximal 6000 Zeichen)." }, { status: 422 });
+    return NextResponse.json({ error: "Bitte prüfe Name, E-Mail und Nachricht (maximal 6000 Zeichen)." }, { status: 422 });
   }
   if (body.website?.trim()) return NextResponse.json({ message: "Anfrage entgegengenommen." });
   const result = await forwardContact(body, {

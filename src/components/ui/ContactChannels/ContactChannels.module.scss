@@ -1,32 +1,60 @@
+.channels { min-width: 0; }
+
 .list {
-  list-style: none;
-}
-
-.row {
   display: flex;
-  flex-wrap: wrap;
-  justify-content: space-between;
+  flex-direction: row;
   align-items: center;
-  gap: var(--space-2xs) var(--space-md);
-  min-height: 64px;
-  padding-block: var(--space-sm);
+  gap: 24px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+
+  li { flex: 0 0 auto; }
+}
+
+.icon {
+  display: grid;
+  place-items: center;
+  width: 64px;
+  height: 64px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--color-accent);
+  cursor: pointer;
   text-decoration: none;
+  transition: transform 160ms ease, filter 160ms ease;
 
-  &:hover .value {
-    text-decoration: underline;
-    text-decoration-color: var(--color-accent);
-  }
+  svg { display: block; width: 40px; height: 40px; }
 
-  &:active {
-    transform: translateY(1px);
-  }
+  &:hover { transform: translateY(-4px) scale(1.12); filter: brightness(1.2); }
+  &:active { transform: translateY(0) scale(.92); }
+  &:focus-visible { outline: 2px solid var(--color-accent); outline-offset: 3px; border-radius: 6px; }
 }
 
-.channel {
-  color: var(--color-muted);
+.phone:is(:hover, :focus-visible) .phoneSymbol { animation: ring 1.15s ease-in-out infinite; transform-origin: 50% 50%; }
+.email:is(:hover, :focus-visible) .envelopeFlap { animation: openEnvelope 1.5s ease-in-out infinite; transform-origin: 50% 28%; }
+.whatsapp:is(:hover, :focus-visible) .whatsappSymbol { animation: messagePulse 1.4s ease-in-out infinite; transform-origin: 50% 50%; }
+
+@keyframes ring {
+  0%, 100% { transform: rotate(0); }
+  20%, 60% { transform: rotate(-12deg); }
+  40%, 80% { transform: rotate(10deg); }
 }
 
-.value {
-  font-weight: 600;
-  text-underline-offset: 0.16em;
+@keyframes openEnvelope {
+  0%, 100% { transform: scaleY(1); }
+  45% { transform: scaleY(-.55) translateY(-12px); }
+}
+
+@keyframes messagePulse {
+  0%, 100% { transform: scale(1); }
+  45% { transform: scale(1.13) rotate(-5deg); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .icon { transition: none; }
+  .phone:is(:hover, :focus-visible) .phoneSymbol,
+  .email:is(:hover, :focus-visible) .envelopeFlap,
+  .whatsapp:is(:hover, :focus-visible) .whatsappSymbol { animation: none; }
 }
