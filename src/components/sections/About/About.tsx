@@ -135,7 +135,7 @@ export default function About() {
           </p>
           <ul className={styles.groups}>
             {stackGroups.map(({ title, sub, icon, items }) => (
-              <li key={title} className={styles.group} data-glow>
+              <li key={title} className={styles.group}>
                 <span className={styles.icon}>
                   <Icon name={icon} />
                 </span>

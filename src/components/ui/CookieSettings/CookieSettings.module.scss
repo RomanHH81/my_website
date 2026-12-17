@@ -128,7 +128,7 @@
   align-items: center;
   justify-content: center;
   background: s.$accent;
-  color: s.$black;
+  color: var(--color-accent-ink);
   font-family: s.$font-mono;
   font-size: s.$fs-base;
   font-weight: s.$fw-bold;

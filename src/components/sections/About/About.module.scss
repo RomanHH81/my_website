@@ -76,7 +76,7 @@
 }
 
 [data-mode="dark"] .portrait img {
-  background: oklch(40% 0.08 258);
+  background: var(--color-paper-3);
 }
 
 .values,

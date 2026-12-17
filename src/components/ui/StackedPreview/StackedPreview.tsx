@@ -6,7 +6,7 @@ import { useTheme } from "@/components/layout/ThemeWrapper";
 import styles from "./StackedPreview.module.scss";
 
 type Themed = { light: StaticImageData; dark: StaticImageData };
-type Layer = "office" | "site";
+type View = "site" | "office";
 
 type Props = {
   title: string;
@@ -17,30 +17,25 @@ type Props = {
   sizes: string;
 };
 
-/** Website and admin area of one project. The layer under the pointer flies to the front and grows. */
+/** Website and admin area of one project: one straight screenshot, a small switch for the other. */
 export default function StackedPreview({ title, site, office, officeLabel, sizes }: Props) {
   const { appearance } = useTheme();
-  const [front, setFront] = useState<Layer | null>(null);
+  const [view, setView] = useState<View>("site");
 
-  const layers = [
-    { id: "office", image: office, alt: `${title}: Verwaltung, ${officeLabel}` },
-    { id: "site", image: site, alt: `${title}: Website` },
+  const views = [
+    { id: "site", label: "Website", image: site, alt: `${title}: Website` },
+    { id: "office", label: "Verwaltung", image: office, alt: `${title}: Verwaltung, ${officeLabel}` },
   ] as const;
+  const current = views.find(({ id }) => id === view) ?? views[0];
 
   return (
-    <div className={styles.stack} data-front={front ?? undefined} onPointerLeave={(event) => { if (event.pointerType === "mouse") setFront(null); }}>
-      {layers.map(({ id, image, alt }) => (
-        <button
-          key={id}
-          type="button"
-          className={`${styles.layer} ${styles[id]}`}
-          aria-pressed={front === id}
-          onPointerEnter={(event) => { if (event.pointerType === "mouse") setFront(id); }}
-          onClick={() => setFront(id)}
-        >
-          <Image src={image[appearance]} alt={alt} placeholder="blur" sizes={sizes} />
-        </button>
-      ))}
+    <div className={styles.preview}>
+      <Image key={`${current.id}-${appearance}`} className={styles.image} src={current.image[appearance]} alt={current.alt} placeholder="blur" sizes={sizes} />
+      <div className={styles.switch} role="group" aria-label={`${title}: Ansicht wählen`}>
+        {views.map(({ id, label }) => (
+          <button key={id} type="button" aria-pressed={view === id} onClick={() => setView(id)}>{label}</button>
+        ))}
+      </div>
     </div>
   );
 }

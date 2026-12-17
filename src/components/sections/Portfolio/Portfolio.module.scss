@@ -75,6 +75,9 @@
 
 .leadPreview {
   min-width: 0;
+  overflow: hidden;
+  border: var(--rule-hair) solid var(--color-rule);
+  border-radius: 12px;
 }
 
 .features {
@@ -144,8 +147,8 @@
   background: var(--color-paper-3);
 }
 
-/* Same 16:9 height as the single previews next to it. */
-.stacked { padding: 3.2% 4%; }
+/* The stacked previews are one straight picture now and run edge to edge. */
+.stacked { padding: 0; }
 
 .cardBody {
   display: flex;

@@ -142,7 +142,6 @@ export default function ProjectAssistant() {
       {dock && createPortal(
         <Dialog.Trigger asChild>
           <button type="button" className={styles.launcher} aria-label={open ? "Projekt-Assistent schließen" : "Projekt-Assistent öffnen"}>
-            {!open && <span className={styles.launcherLabel} style={{ position: "absolute", top: "auto", left: "auto", right: "50%", bottom: "calc(100% + 12px)", transform: "translateX(50%)" }}>Eine Idee?</span>}
             {open ? <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18" /></svg> : <svg viewBox="0 0 32 32" fill="none" aria-hidden="true"><path d="M25 5H7a4 4 0 0 0-4 4v11a4 4 0 0 0 4 4h3v5l7-5h8a4 4 0 0 0 4-4V9a4 4 0 0 0-4-4Z" /><path d="m10 17 5-5 6 5" /><circle cx="10" cy="17" r="1.5" /><circle cx="15" cy="12" r="1.5" /><circle cx="21" cy="17" r="1.5" /></svg>}
           </button>
         </Dialog.Trigger>,

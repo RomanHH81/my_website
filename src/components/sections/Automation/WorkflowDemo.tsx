@@ -153,7 +153,7 @@ function DocumentDemo() {
 export default function WorkflowDemo() {
   const [active, setActive] = useState<"inquiry" | "document" | null>(null);
   return (
-    <div className={styles.demo} data-open={active !== null} data-glow>
+    <div className={styles.demo} data-open={active !== null}>
       <div className={styles.switch} role="group" aria-label="Ablauf wählen">
         <button type="button" aria-pressed={active === "inquiry"} onClick={() => setActive("inquiry")}>Anfrage bearbeiten</button>
         <button type="button" aria-pressed={active === "document"} onClick={() => setActive("document")}>Lieferschein auslesen</button>

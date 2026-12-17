@@ -4,11 +4,6 @@
   column-gap: var(--gap-columns);
   row-gap: var(--space-xl);
   align-items: stretch;
-  padding: var(--space-2xl);
-  border: var(--rule-hair) solid var(--color-rule);
-  border-radius: calc(var(--radius-xl) + 8px);
-  background:
-    var(--color-paper-2);
 }
 
 .intro {
@@ -18,9 +13,10 @@
   align-items: stretch;
   gap: var(--space-md);
   min-width: 0;
-  padding: var(--space-xl);
+  padding: 0 var(--space-xl) 0 0;
 }
 
+.intro:not(.introWithBrief) { align-self: start; }
 .intro.introWithBrief { padding-bottom: 0; }
 
 .sub {
@@ -105,7 +101,6 @@
 @media (max-width: 60rem) {
   .contactCard {
     grid-template-columns: minmax(0, 1fr);
-    padding: var(--space-lg);
   }
 
   .intro,
@@ -114,6 +109,7 @@
     grid-column: 1 / -1;
   }
 
+  .intro { padding-right: 0; }
   .intro.introWithBrief { padding-bottom: var(--space-xl); }
   .brief { flex: none; max-height: 22rem; }
 }

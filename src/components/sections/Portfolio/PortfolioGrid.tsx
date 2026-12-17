@@ -131,7 +131,7 @@ export default function PortfolioGrid({ projects }: { projects: Project[] }) {
   return (
     <div className={styles.wrap}>
       {lead && (
-        <article className={styles.lead} data-glow>
+        <article className={styles.lead}>
           <div className={styles.leadText}>
             <h3 className={styles.leadTitle}>{lead.title}</h3>
             <p className={styles.desc}>{lead.desc}</p>
@@ -175,7 +175,7 @@ export default function PortfolioGrid({ projects }: { projects: Project[] }) {
 
       <div className={styles.selected}>
         {selected.map(({ id, title, desc, url, stand, tech }) => (
-          <article key={id} className={styles.case} data-glow>
+          <article key={id} className={styles.case}>
             <div className={`${styles.thumb} ${styles.stacked}`}>{componentMap[id]}</div>
             <div className={styles.caseBody}>
               <h3>{title}</h3>
@@ -194,7 +194,7 @@ export default function PortfolioGrid({ projects }: { projects: Project[] }) {
       <div className={styles.moreProjects}>
         <ul className={styles.grid}>
         {rest.map(({ id, title, desc, url, stand, tech }) => (
-          <li key={id} className={styles.card} data-glow>
+          <li key={id} className={styles.card}>
             <div className={id === "06" ? `${styles.thumb} ${styles.stacked}` : styles.thumb}>
               {componentMap[id]}
             </div>
@@ -218,9 +218,9 @@ export default function PortfolioGrid({ projects }: { projects: Project[] }) {
                 className={styles.open}
                 target="_blank"
                 rel="noopener noreferrer"
-                aria-label={`${title}: Vollversion öffnen`}
+                aria-label={`${title}: Live-Demo öffnen`}
               >
-                Vollversion öffnen
+                Live-Demo öffnen
               </a>
             </div>
           </li>

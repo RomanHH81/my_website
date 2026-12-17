@@ -34,7 +34,7 @@ export default function Services() {
     <Section id="services" title="Was ich für deinen Alltag bauen kann">
       <ul className={styles.list}>
         {services.map(({ id, topic, title, desc }) => (
-          <li key={id} className={styles.card} data-glow>
+          <li key={id} className={styles.card}>
             <h3 className={styles.title}>{title}</h3>
             <p className={styles.desc}>{desc}</p>
             <OpenAssistantButton topic={topic} className={styles.talk} label="Im Chat besprechen" />

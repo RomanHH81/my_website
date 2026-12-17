@@ -16,20 +16,12 @@
   gap: var(--space-md);
   min-width: 0;
   padding: clamp(24px, 3vw, 44px);
-  border-radius: 24px;
+  border: var(--rule-hair) solid var(--color-rule);
+  border-radius: 16px;
   background: var(--color-paper-2);
 
   &:nth-child(1),
   &:nth-child(4) { grid-column: span 7; }
-}
-
-.card:nth-child(1) {
-  background: var(--color-band);
-  color: var(--color-band-ink);
-
-  .desc { color: var(--color-band-soft); }
-  .talk { border-color: var(--color-band-soft); color: var(--color-band-ink); }
-  .talk:hover { background: var(--color-band-ink); color: var(--color-band); }
 }
 
 .title { font-size: clamp(1.5rem, 2.2vw, 2.125rem); line-height: 1.1; hyphens: manual; }

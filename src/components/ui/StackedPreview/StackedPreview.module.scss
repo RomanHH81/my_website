@@ -1,26 +1,9 @@
-.stack { position: relative; width: 100%; aspect-ratio: 1 / .54; }
+.preview { position: relative; }
+.image { display: block; width: 100%; height: auto; aspect-ratio: 1600 / 893; object-fit: cover; object-position: top; }
 
-/* Each layer grows out of its own corner, so it never slips away from under the pointer,
-   and the layer behind always keeps a visible edge to hover. */
-.layer {
-  position: absolute;
-  width: 80%;
-  padding: 0;
-  border: 0;
-  border-radius: 12px;
-  overflow: hidden;
-  background: none;
-  box-shadow: 0 18px 44px oklch(10% .04 260 / .38);
-  cursor: pointer;
-  transition: transform 560ms cubic-bezier(.2, 1.15, .35, 1), filter 400ms var(--ease-out);
-}
-.layer img { display: block; width: 100%; height: auto; aspect-ratio: 1600 / 893; object-fit: cover; object-position: top; }
-
-.office { top: 0; right: 0; z-index: 1; transform-origin: top right; }
-.site { bottom: 0; left: 0; z-index: 2; transform-origin: bottom left; transform: scale(.6) rotate(-2deg); }
-
-.stack[data-front="office"] .office { z-index: 3; transform: scale(1.06); }
-.stack[data-front="office"] .site { transform: scale(.62) rotate(-3deg); filter: brightness(.8); }
-
-.stack[data-front="site"] .site { z-index: 3; transform: scale(1.06); }
-.stack[data-front="site"] .office { transform: scale(.62) rotate(2deg); filter: brightness(.8); }
+/* The second picture is one small switch away, so nothing overlaps or tilts. */
+.switch { position: absolute; right: var(--space-sm); bottom: var(--space-sm); display: flex; gap: 2px; padding: 3px; border: var(--rule-hair) solid var(--color-rule); border-radius: var(--radius-pill); background: var(--color-paper-2); }
+.switch button { min-height: 34px; padding: 0 14px; border: 0; border-radius: var(--radius-pill); background: transparent; color: var(--color-ink-2); font-size: var(--text-sm); font-weight: 600; cursor: pointer; }
+.switch button:hover:not([aria-pressed="true"]) { background: var(--color-paper-3); }
+.switch button[aria-pressed="true"] { background: var(--color-accent); color: var(--color-accent-ink); }
+@media (max-width: 40rem) { .switch { right: var(--space-xs); bottom: var(--space-xs); } .switch button { min-height: 30px; padding: 0 10px; font-size: var(--text-xs); } }

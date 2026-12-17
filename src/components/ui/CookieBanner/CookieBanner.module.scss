@@ -77,7 +77,7 @@
 .btnAccept {
   @extend .btnBase;
   background: s.$accent;
-  color: s.$black;
+  color: var(--color-accent-ink);
   font-weight: s.$fw-bold;
   border: none;
 

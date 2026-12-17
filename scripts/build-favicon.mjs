@@ -1,76 +1,39 @@
-// Builds the favicon set from the existing primaflow-logo.svg.
-// Extracts the castle icon (the recognizable mark in the upper right of the logo)
-// and renders it into standard favicon sizes as PNG.
+// Builds icon.png (browser tab, fallback) and apple-icon.png (iOS home screen) from the primaflow P mark.
+// Next.js App Router picks them up from src/app/. icon.svg next to them is the adaptive favicon
+// for browsers that support SVG icons; the PNGs sit on a paper tile so they read in light and dark tabs.
 //
-// Next.js 13+ App Router conventions (drop files in src/app/):
-//   - icon.png       → standard favicon (modern browsers)
-//   - apple-icon.png → Apple touch icon (iOS home screen)
-//
-// Castle bounding box in the 400x128 native render: x=[220..332], y=[32..77]
-// Aspect ratio: 113:46 ≈ 2.46:1
-//
-// At small sizes (16/32) the castle is scaled up to fill more of the canvas
-// so the 4 zinnen remain distinguishable. At larger sizes (180+) there's
-// more breathing room.
+// Run: node scripts/build-favicon.mjs
 
 import sharp from "sharp";
-import { readFileSync, writeFileSync } from "fs";
+import { writeFileSync } from "fs";
 import { join, dirname } from "path";
 import { fileURLToPath } from "url";
 
-const __dirname = dirname(fileURLToPath(import.meta.url));
-const projectRoot = join(__dirname, "..");
-const svgPath = join(projectRoot, "public/logo/primaflow-logo.svg");
-const appDir = join(projectRoot, "src/app");
+const appDir = join(dirname(fileURLToPath(import.meta.url)), "../src/app");
 
-const svg = readFileSync(svgPath);
-const fullPng = await sharp(svg).png().toBuffer();
+const INK = "#262c47";
+const PAPER = "#f7f4e6";
+const MARK = "M4 44V4h23l13 13v11L28 40H16v4H4Zm12-28v12h7l5-5v-2l-5-5h-7Z";
 
-const CROP = { left: 220, top: 32, width: 113, height: 46 };
-const castle = await sharp(fullPng).extract(CROP).png().toBuffer();
-
-// Fill ratio: how much of the canvas the castle should occupy by width.
-// Small sizes get aggressive fill to keep details readable.
-function fillRatio(size) {
-  if (size <= 32) return 0.95;
-  if (size <= 64) return 0.90;
-  return 0.80;
+// Tab icon is the bare P (the signal triangle is a sliver at 16px). P spans x 4..40, y 4..44.
+function tile(size, radius, pad) {
+  const s = (size - 2 * pad) / 40;
+  const tx = size / 2 - 22 * s;
+  const ty = size / 2 - 24 * s;
+  return Buffer.from(
+    `<svg xmlns="http://www.w3.org/2000/svg" width="${size}" height="${size}" viewBox="0 0 ${size} ${size}">` +
+      `<rect width="${size}" height="${size}" rx="${radius}" fill="${PAPER}"/>` +
+      `<g transform="translate(${tx} ${ty}) scale(${s})">` +
+      `<path fill="${INK}" fill-rule="evenodd" d="${MARK}"/></g></svg>`
+  );
 }
 
-async function buildCanvas(size) {
-  const targetCastleW = Math.round(size * fillRatio(size));
-  const targetCastleH = Math.round((CROP.height / CROP.width) * targetCastleW);
+const png = (size, radius, pad) =>
+  sharp(tile(size, radius, pad), { density: 72 * 4 }).resize(size, size).png().toBuffer();
 
-  const castleResized = await sharp(castle)
-    .resize(targetCastleW, targetCastleH)
-    .png()
-    .toBuffer();
-
-  return sharp({
-    create: {
-      width: size,
-      height: size,
-      channels: 4,
-      background: { r: 255, g: 255, b: 255, alpha: 0 },
-    },
-  })
-    .composite([
-      {
-        input: castleResized,
-        top: Math.round((size - targetCastleH) / 2),
-        left: Math.round((size - targetCastleW) / 2),
-      },
-    ])
-    .png()
-    .toBuffer();
-}
-
-const icon32 = await buildCanvas(32);
-writeFileSync(join(appDir, "icon.png"), icon32);
-
-const apple180 = await buildCanvas(180);
-writeFileSync(join(appDir, "apple-icon.png"), apple180);
+writeFileSync(join(appDir, "icon.png"), await png(64, 14, 6));
+writeFileSync(join(appDir, "apple-icon.png"), await png(180, 0, 34));
 
 console.log("Wrote:");
-console.log("  src/app/icon.png        (32x32, standard favicon)");
+console.log("  src/app/icon.png        (64x64, browser tab fallback)");
 console.log("  src/app/apple-icon.png  (180x180, iOS home screen)");
