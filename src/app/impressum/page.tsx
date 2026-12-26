@@ -3,6 +3,8 @@ import styles from '../legal.module.scss';
 
 export const metadata = {
   title: 'Impressum — Roman',
+  description: 'Anbieterkennzeichnung und Kontakt von Roman, Primaflow.',
+  alternates: { canonical: '/impressum' },
   robots: { index: false, follow: false },
 };
 

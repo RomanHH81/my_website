@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import { useModalFocus } from "../useModalFocus";
 import styles from "./CookieSettings.module.scss";
 
 interface CookieSettingsProps {
@@ -13,9 +14,11 @@ export default function CookieSettings({
   onClose,
 }: CookieSettingsProps) {
   const [marketing, setMarketing] = useState(false);
+  const dialogRef = useModalFocus<HTMLDivElement>(onClose);
 
   return (
     <div
+      ref={dialogRef}
       className={styles.overlay}
       onClick={(e) => {
         if (e.target === e.currentTarget) onClose();
@@ -45,6 +48,7 @@ export default function CookieSettings({
               checked
               disabled
               id="cookie-necessary"
+              aria-label="Technisch notwendig"
             />
             <div>
               <div className={styles.optionLabel}>
@@ -67,6 +71,7 @@ export default function CookieSettings({
               type="checkbox"
               checked={marketing}
               id="cookie-marketing"
+              aria-label="Marketing & Analyse"
               readOnly
             />
             <div>

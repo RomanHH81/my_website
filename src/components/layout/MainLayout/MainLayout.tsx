@@ -29,14 +29,14 @@ export default function MainLayout({
       <a href="#main" className="skipLink">
         Zum Inhalt springen
       </a>
-      <Header />
-      <main id="main">{children}</main>
-      <FloatingDock />
-      <Footer onOpenLegal={setLegalType} />
       <CookieBanner
         onOpenLegal={setLegalType}
         onOpenSettings={() => setShowSettings(true)}
       />
+      <Header />
+      <main id="main">{children}</main>
+      <FloatingDock />
+      <Footer onOpenLegal={setLegalType} />
       {showSettings && (
         <CookieSettings
           onSave={handleCookieSave}

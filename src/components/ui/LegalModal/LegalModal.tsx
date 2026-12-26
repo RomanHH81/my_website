@@ -1,6 +1,7 @@
 "use client";
 
-import { useEffect, useCallback } from "react";
+import { useEffect } from "react";
+import { useModalFocus } from "../useModalFocus";
 import styles from "./LegalModal.module.scss";
 
 interface Section {
@@ -256,24 +257,18 @@ export default function LegalModal({ type, onClose }: LegalModalProps) {
   const label = "Rechtliches";
   const title = type === "impressum" ? "Impressum" : "Datenschutzerklärung";
 
-  const handleKeyDown = useCallback(
-    (e: KeyboardEvent) => {
-      if (e.key === "Escape") onClose();
-    },
-    [onClose],
-  );
+  const dialogRef = useModalFocus<HTMLDivElement>(onClose);
 
   useEffect(() => {
-    document.addEventListener("keydown", handleKeyDown);
     document.body.style.overflow = "hidden";
     return () => {
-      document.removeEventListener("keydown", handleKeyDown);
       document.body.style.overflow = "";
     };
-  }, [handleKeyDown]);
+  }, []);
 
   return (
     <div
+      ref={dialogRef}
       className={styles.overlay}
       onClick={(e) => {
         if (e.target === e.currentTarget) onClose();

@@ -1,6 +1,6 @@
 'use client';
 
-import { useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { usePathname } from 'next/navigation';
 import Link from 'next/link';
 import { Logo } from '@/components/ui/Logo/Logo';
@@ -17,9 +17,24 @@ const navLinks = [
 
 export default function Header() {
   const [isOpen, setIsOpen] = useState(false);
+  const listRef = useRef<HTMLUListElement>(null);
+  const burgerRef = useRef<HTMLButtonElement>(null);
   const pathname = usePathname();
   const isHome = pathname === '/';
   const { appearance, toggleTheme } = useTheme();
+
+  // Open menu: focus its first link, close on Escape and return focus to the button.
+  useEffect(() => {
+    if (!isOpen) return;
+    listRef.current?.querySelector('a')?.focus();
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key !== 'Escape') return;
+      setIsOpen(false);
+      burgerRef.current?.focus();
+    };
+    document.addEventListener('keydown', onKey);
+    return () => document.removeEventListener('keydown', onKey);
+  }, [isOpen]);
 
   const handleLinkClick = () => setIsOpen(false);
 
@@ -35,6 +50,7 @@ export default function Header() {
 
         <div className={styles.navRight}>
           <ul
+            ref={listRef}
             className={`${styles.navList} ${isOpen ? styles.open : ''}`}
             id="nav-menu"
             role="list"
@@ -55,7 +71,7 @@ export default function Header() {
           <button
             onClick={toggleTheme}
             className={styles.themeToggle}
-            aria-label="Farbschema umschalten"
+            aria-label={appearance === 'dark' ? 'Hellmodus aktivieren' : 'Dunkelmodus aktivieren'}
           >
             {appearance === 'dark' ? 'Hell' : 'Dunkel'}
           </button>
@@ -65,6 +81,7 @@ export default function Header() {
           </a>
 
           <button
+            ref={burgerRef}
             className={styles.hamburger}
             aria-controls="nav-menu"
             aria-expanded={isOpen}

@@ -79,6 +79,17 @@
   display: none;
 }
 
+@media (max-width: 24rem) {
+  .nav,
+  .navRight {
+    gap: var(--space-sm);
+  }
+
+  .themeToggle {
+    padding-inline: var(--space-sm);
+  }
+}
+
 @media (max-width: 72rem) {
   .cta {
     display: none;

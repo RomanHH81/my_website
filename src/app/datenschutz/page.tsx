@@ -3,6 +3,8 @@ import styles from '../legal.module.scss';
 
 export const metadata = {
   title: 'Datenschutz — Roman',
+  description: 'Datenschutzerklärung von Primaflow: Welche Daten beim Besuch und bei Anfragen verarbeitet werden.',
+  alternates: { canonical: '/datenschutz' },
   robots: { index: false, follow: false },
 };
 

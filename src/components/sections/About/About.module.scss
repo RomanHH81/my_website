@@ -95,7 +95,7 @@
     font-weight: 600;
 
     &::before {
-      content: "✓";
+      content: "✓" / "";
       flex-shrink: 0;
       color: var(--color-accent);
       font-weight: 700;

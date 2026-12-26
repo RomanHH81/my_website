@@ -48,3 +48,18 @@ a:focus-visible .signal {
   .signal { transition: none; }
   .logo:hover .signal, a:focus-visible .signal { transform: none; }
 }
+
+@media (max-width: 24rem) {
+  .logo {
+    gap: 8px;
+  }
+
+  .mark {
+    width: 34px;
+    height: 34px;
+  }
+
+  .word {
+    font-size: 24px;
+  }
+}

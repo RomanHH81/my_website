@@ -54,8 +54,8 @@ body::after {
   left: 0;
   z-index: 9999;
   padding: 0.5rem 1rem;
-  background-color: s.$accent;
-  color: #fff;
+  background-color: var(--color-accent);
+  color: var(--color-accent-ink);
   transition: top 0.2s ease;
 
   &:focus-visible {

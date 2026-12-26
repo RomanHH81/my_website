@@ -21,6 +21,7 @@ export default function PVPreview() {
             src={src}
             alt={`PV Rechner Vorschau (${mode === 'dark' ? 'Dark' : 'Light'} Mode)`}
             className={`${styles.image} ${appearance === mode ? styles.visible : ''}`}
+            aria-hidden={appearance !== mode}
             placeholder="blur"
             fill
             sizes="(max-width: 900px) 100vw, 900px"
