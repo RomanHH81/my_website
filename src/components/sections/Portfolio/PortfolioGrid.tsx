@@ -1,9 +1,7 @@
 "use client";
 
 import styles from "./Portfolio.module.scss";
-import PVPreview from "@/components/ui/PVPreview/PVPreview";
 import FreizeitPreview from "@/components/ui/FreizeitPreview/FreizeitPreview";
-import ImmobilienPreview from "@/components/ui/ImmobilienPreview/ImmobilienPreview";
 import StackedPreview from "@/components/ui/StackedPreview/StackedPreview";
 import handwerkSiteLight from "../../../../public/portfolio/handwerk-kunde-light.jpg";
 import handwerkSiteDark from "../../../../public/portfolio/handwerk-kunde-dark.jpg";
@@ -17,6 +15,10 @@ import strandgutSiteLight from "../../../../public/portfolio/strandgut-website-l
 import strandgutSiteDark from "../../../../public/portfolio/strandgut-website-dark.jpg";
 import strandgutOfficeLight from "../../../../public/portfolio/strandgut-verwaltung-light.jpg";
 import strandgutOfficeDark from "../../../../public/portfolio/strandgut-verwaltung-dark.jpg";
+import immoSiteLight from "../../../../public/portfolio/immobilien-website-light.jpg";
+import immoSiteDark from "../../../../public/portfolio/immobilien-website-dark.jpg";
+import immoOfficeLight from "../../../../public/portfolio/immobilien-verwaltung-light.jpg";
+import immoOfficeDark from "../../../../public/portfolio/immobilien-verwaltung-dark.jpg";
 import suedhangSiteLight from "../../../../public/portfolio/suedhang-website-light.jpg";
 import suedhangSiteDark from "../../../../public/portfolio/suedhang-website-dark.jpg";
 import suedhangOfficeLight from "../../../../public/portfolio/suedhang-verwaltung-light.jpg";
@@ -33,9 +35,8 @@ type Project = {
 };
 
 const componentMap: Record<string, React.ReactNode> = {
-  "01": <PVPreview />,
   "02": <FreizeitPreview />,
-  "03": <ImmobilienPreview />,
+  "03": <StackedPreview title="Kaje Immobilien" officeLabel="Dashboard" site={{ light: immoSiteLight, dark: immoSiteDark }} office={{ light: immoOfficeLight, dark: immoOfficeDark }} sizes="(max-width: 960px) 90vw, 560px" />,
   "04": <StackedPreview title="Handwerker-Website" officeLabel="Anfragen als Karten" site={{ light: handwerkSiteLight, dark: handwerkSiteDark }} office={{ light: handwerkOfficeLight, dark: handwerkOfficeDark }} sizes="(max-width: 960px) 90vw, 760px" />,
   "05": <StackedPreview title="MietFuchs" officeLabel="Mietartikel" site={{ light: mietfuchsSiteLight, dark: mietfuchsSiteDark }} office={{ light: mietfuchsOfficeLight, dark: mietfuchsOfficeDark }} sizes="(max-width: 960px) 90vw, 560px" />,
   "06": <StackedPreview title="Strandgut" officeLabel="Auslastung der Unterkünfte" site={{ light: strandgutSiteLight, dark: strandgutSiteDark }} office={{ light: strandgutOfficeLight, dark: strandgutOfficeDark }} sizes="(max-width: 960px) 90vw, 560px" />,
@@ -142,6 +143,7 @@ export default function PortfolioGrid({ projects }: { projects: Project[] }) {
             </ul>
             <a
               href={lead.url}
+              aria-label={`${lead.title}: Live-Demo öffnen`}
               className="btn btn--primary"
               target="_blank"
               rel="noopener noreferrer"
@@ -195,7 +197,7 @@ export default function PortfolioGrid({ projects }: { projects: Project[] }) {
         <ul className={styles.grid}>
         {rest.map(({ id, title, desc, url, stand, tech }) => (
           <li key={id} className={styles.card}>
-            <div className={id === "06" ? `${styles.thumb} ${styles.stacked}` : styles.thumb}>
+            <div className={id === "03" || id === "06" ? `${styles.thumb} ${styles.stacked}` : styles.thumb}>
               {componentMap[id]}
             </div>
             <div className={styles.cardBody}>

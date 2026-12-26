@@ -15,14 +15,6 @@ type Project = {
 
 const allProjects: Project[] = [
   {
-    id: "01",
-    title: "PV Rechner",
-    desc: "Rechner für Photovoltaik-Anlagen: Anlage, Verbrauch, Speicher, Wärmepumpe und Investition einstellen und Erzeugung, Cashflow und Amortisation als Diagramme sehen.",
-    url: "https://pv-rechner.primaflow.de/dashboard",
-    stand: "Live-Demo. Das Rechenmodell arbeitet mit Beispielannahmen und ersetzt keine Anlagenplanung.",
-    tech: ["Next.js", "TypeScript", "Tailwind CSS", "Radix UI", "Recharts", "Zustand", "Docker"],
-  },
-  {
     id: "02",
     title: "Freizeit-Portal",
     desc: "Finder für Ausflüge und Freizeit: Outdoor-Orte über Google Places, Indoor-Aktivitäten aus eigener Datenbank, Wetter, Nutzerkonten mit Favoriten, Deutsch und Englisch.",
@@ -32,11 +24,11 @@ const allProjects: Project[] = [
   },
   {
     id: "03",
-    title: "Immobilien-Portfolio",
-    desc: "Makler-Seite mit Exposés, Filter nach Kauf oder Miete, Ort, Preis, Fläche und Zimmern, Detailansicht als Dialog und Beratungsanfrage. Zweisprachig, hell und dunkel.",
-    url: "https://immobilien-portfolio.vercel.app/de",
-    stand: "Öffentliche Seite mit Beispieldaten. Admin-Bereich sowie Anbindung an Datenbank und n8n sind erst als Gerüst vorhanden.",
-    tech: ["Next.js", "TypeScript", "SCSS", "Radix UI", "Supabase", "next-intl", "n8n"],
+    title: "Kaje Immobilien",
+    desc: "Website und Backoffice für ein fiktives Hamburger Maklerbüro: Objektsuche, Exposés und Besichtigungen online buchen. Anfragen und Termine landen direkt im Backoffice.",
+    url: "https://immobilien.primaflow.de/de/showcase",
+    stand: "Demo mit erfundenen Objekten. Änderungen werden nach 5 Minuten ohne Aktivität zurückgesetzt.",
+    tech: ["Next.js", "TypeScript", "PostgreSQL", "SCSS", "Radix UI", "next-intl", "Docker"],
   },
   {
     id: "04",
